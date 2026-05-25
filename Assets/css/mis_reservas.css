@@ -1,0 +1,99 @@
+body {
+
+    font-family:
+        'Montserrat',
+        sans-serif;
+
+    background-color:
+        #f9fafb;
+
+    background-image:
+        radial-gradient(
+            at 0% 0%,
+            rgba(59,130,246,0.05) 0px,
+            transparent 50%
+        ),
+
+        radial-gradient(
+            at 100% 0%,
+            rgba(236,72,153,0.05) 0px,
+            transparent 50%
+        );
+
+    color:
+        #1f2937;
+
+    min-height:
+        100vh;
+}
+
+/* Glass */
+.glass-panel {
+
+    background:
+        rgba(255,255,255,0.8);
+
+    backdrop-filter:
+        blur(12px);
+
+    border:
+        1px solid rgba(0,0,0,0.05);
+
+    box-shadow:
+        0 4px 6px -1px
+        rgba(0,0,0,0.1),
+
+        0 2px 4px -1px
+        rgba(0,0,0,0.06);
+}
+
+/* Tabla */
+table tbody tr {
+
+    transition:
+        all 0.2s ease;
+}
+
+table tbody tr:hover {
+
+    background-color:
+        #f9fafb;
+}
+
+/* Botones */
+.btn-approve {
+
+    transition:
+        all 0.3s ease;
+}
+
+.btn-approve:hover {
+
+    transform:
+        translateY(-2px);
+}
+
+/* Alertas */
+.alert-success {
+
+    background:
+        #ecfdf5;
+
+    border:
+        1px solid #10b981;
+
+    color:
+        #065f46;
+}
+
+.alert-error {
+
+    background:
+        #fef2f2;
+
+    border:
+        1px solid #ef4444;
+
+    color:
+        #991b1b;
+}

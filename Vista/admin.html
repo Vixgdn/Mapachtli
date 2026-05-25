@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Panel Administración
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- TAILWIND -->
+    <!-- ===================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===================================================== -->
+    <!-- FONTS -->
+    <!-- ===================================================== -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- ===================================================== -->
+    <!-- CSS -->
+    <!-- ===================================================== -->
+
+    <link rel="stylesheet"
+          href="../Assets/css/menu.css">
+
+</head>
+
+<body class="flex flex-col bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 font-[Montserrat] min-h-screen overflow-x-hidden">
+
+    <!-- ===================================================== -->
+    <!-- AUDIO -->
+    <!-- ===================================================== -->
+
+    <audio id="notificationSound">
+
+        <source src="../Assets/audio/notificacion.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <!-- ===================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================== -->
+
+    <nav class="fixed w-full z-50 top-0 bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-24">
+
+                <!-- LEFT -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 p-4 rounded-2xl text-white shadow-2xl text-2xl">
+
+                        📚
+
+                    </div>
+
+                    <img src="../Assets/img/logo.jpeg"
+                         alt="Logo"
+                         class="h-14 w-14 rounded-full object-cover border-4 border-white shadow-xl">
+
+                    <div>
+
+                        <h1 class="text-3xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Sistema Inteligente Administrativo
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- USER -->
+                <div class="flex items-center gap-6">
+
+                    <div class="text-right">
+
+                        <h3 class="font-bold text-slate-700 text-lg">
+
+                            👨‍💼 Administrador
+
+                        </h3>
+
+                        <p class="text-sm text-slate-500">
+
+                            Control Total del Sistema
+
+                        </p>
+
+                    </div>
+
+                    <!-- BOTON -->
+                    <a href="../Controlador/cerrar_sesion.php"
+                       class="bg-gradient-to-r from-red-500 to-pink-600 hover:scale-105 text-white px-6 py-3 rounded-2xl font-bold transition-all duration-300 shadow-xl">
+
+                        🚪 Cerrar Sesión
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="flex-grow pt-36 pb-16 px-6 max-w-7xl mx-auto w-full">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <header class="text-center mb-16">
+
+            <div class="w-40 h-40 mx-auto rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-700 flex items-center justify-center text-white text-7xl shadow-2xl mb-8 animate-pulse">
+
+                🏛️
+
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-extrabold text-slate-800 mb-5">
+
+                Panel de Administración
+
+            </h1>
+
+            <p class="text-slate-500 text-2xl">
+
+                Sistema Biblioteca MAPACHTLI
+
+            </p>
+
+        </header>
+
+        <!-- ================================================= -->
+        <!-- ALERTAS -->
+        <!-- ================================================= -->
+
+        <div id="alertaSistema"
+             class="hidden mb-8 bg-yellow-100 border-l-8 border-yellow-500 text-yellow-700 p-5 rounded-2xl shadow-xl font-bold text-lg animate-pulse">
+
+            ⚠️ Tienes solicitudes pendientes por revisar.
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- GRID -->
+        <!-- ================================================= -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <!-- CARD -->
+            <div onclick="location.href='agregar_libro.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-fuchsia-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-blue-100 p-5 rounded-full mb-5 text-4xl">
+
+                    ➕
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Agregar Libro
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='gestion_libros.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-yellow-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-yellow-100 p-5 rounded-full mb-5 text-4xl">
+
+                    ✏️
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Editar Libros
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='prestamo.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-green-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-green-100 p-5 rounded-full mb-5 text-4xl">
+
+                    📖
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Préstamos
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='devoluciones.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-orange-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-orange-100 p-5 rounded-full mb-5 text-4xl">
+
+                    🔄
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Devoluciones
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='mis_reservas.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-pink-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-pink-100 p-5 rounded-full mb-5 text-4xl">
+
+                    ⏰
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Reservas
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='registrar_bibliotecario.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-cyan-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-cyan-100 p-5 rounded-full mb-5 text-4xl">
+
+                    👨‍🏫
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Registrar Bibliotecario
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='editar_bibliotecario.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-indigo-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-indigo-100 p-5 rounded-full mb-5 text-4xl">
+
+                    🛠️
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Editar Bibliotecarios
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='editar_usuarios.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-purple-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-purple-100 p-5 rounded-full mb-5 text-4xl">
+
+                    👥
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Editar Usuarios
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='almacen.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-red-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-red-100 p-5 rounded-full mb-5 text-4xl">
+
+                    📦
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Almacén
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='reportes.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-green-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-green-100 p-5 rounded-full mb-5 text-4xl">
+
+                    📑
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Reportes
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='estadisticas.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-sky-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-sky-100 p-5 rounded-full mb-5 text-4xl">
+
+                    📊
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Estadísticas
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div onclick="location.href='configuracion.html'"
+                 class="bg-white rounded-3xl shadow-xl hover:shadow-gray-300/50 p-8 cursor-pointer transition-all duration-300 hover:-translate-y-3 flex flex-col items-center justify-center text-center h-56">
+
+                <div class="bg-gray-100 p-5 rounded-full mb-5 text-4xl">
+
+                    ⚙️
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Configuración
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- PANEL VOZ -->
+        <!-- ================================================= -->
+
+        <div class="mt-16 max-w-4xl mx-auto bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/40">
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+                <!-- STATUS -->
+                <div class="flex items-center gap-5">
+
+                    <div id="voiceIcon"
+                         class="w-24 h-24 rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-700 flex items-center justify-center text-white text-5xl shadow-2xl animate-pulse">
+
+                        🎤
+
+                    </div>
+
+                    <div>
+
+                        <h4 class="text-3xl font-extrabold text-slate-700">
+
+                            IA por Voz
+
+                        </h4>
+
+                        <p id="voiceStatus"
+                           class="text-lg text-gray-500 font-semibold">
+
+                            Inactivo
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex gap-5">
+
+                    <button onclick="activarVoz()"
+                            class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+
+                        🎙️ Activar
+
+                    </button>
+
+                    <button onclick="desactivarVoz()"
+                            class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-8 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+
+                        🛑 Desactivar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- RESULTADO -->
+            <div id="voiceResult"
+                 class="hidden mt-8 bg-slate-100 rounded-2xl p-6 text-xl font-semibold text-slate-700 shadow-inner">
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- BOTON CHATBOT -->
+    <!-- ===================================================== -->
+
+    <button onclick="toggleChat()"
+            class="fixed bottom-6 right-6 w-24 h-24 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 z-50 animate-bounce overflow-hidden border-4 border-white">
+
+        <img
+            src="../Assets/img/mapachtli.png"
+            class="w-full h-full object-cover rounded-full"
+        >
+
+    </button>
+
+    <!-- ===================================================== -->
+    <!-- CHATBOT -->
+    <!-- ===================================================== -->
+
+    <div id="chatContainer"
+         class="hidden fixed bottom-36 right-6 w-[430px] max-w-[95%] bg-white rounded-3xl shadow-2xl overflow-hidden z-50 border border-white/30">
+
+        <!-- HEADER -->
+        <div class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white p-5 flex justify-between items-center">
+
+            <div class="flex items-center gap-4">
+
+                <img
+                    src="../Assets/img/mapachtli.png"
+                    class="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-xl"
+                >
+
+                <div>
+
+                    <h3 class="text-3xl font-extrabold">
+
+                        MAPACHTLI IA
+
+                    </h3>
+
+                    <p class="opacity-90 text-sm">
+
+                        Asistente Inteligente Administrativo
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <button onclick="toggleChat()"
+                    class="text-5xl hover:scale-110 transition">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <!-- MENSAJES -->
+        <div id="chatMessages"
+             class="h-[500px] overflow-y-auto bg-slate-50 p-5 space-y-4">
+
+            <div class="bg-purple-100 text-gray-700 p-5 rounded-3xl shadow-lg max-w-[90%]">
+
+                👋 Hola Administrador.<br><br>
+
+                Soy MAPACHTLI IA.<br><br>
+
+                Puedo ayudarte con:<br><br>
+
+                📚 Libros<br>
+                👥 Usuarios<br>
+                📖 Préstamos<br>
+                🔄 Devoluciones<br>
+                📑 Reportes<br>
+                📊 Estadísticas<br>
+                ⚙️ Configuración<br>
+                🗄️ Base de Datos
+
+            </div>
+
+        </div>
+
+        <!-- INPUT -->
+        <div class="p-4 bg-white border-t flex gap-3">
+
+            <input type="text"
+                   id="chatInput"
+                   placeholder="Pregúntame algo..."
+                   class="flex-1 border-2 border-purple-300 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+            <button onclick="enviarMensaje()"
+                    class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white px-7 rounded-2xl hover:scale-105 transition-all duration-300 shadow-lg">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer class="text-center py-8 text-slate-400 text-sm border-t border-gray-200 mt-auto bg-white/70">
+
+        Biblioteca Virtual MAPACHTLI © 2026
+
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script src="../Assets/js/admin.js"></script>
+
+</body>
+</html>

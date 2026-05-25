@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Registro Administrador
+    </title>
+
+    <!-- FUENTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/register.css">
+
+</head>
+
+<body>
+
+    <!-- CONTENEDOR -->
+    <div class="container-register">
+
+        <!-- TITULO -->
+        <h1 class="title-register">
+
+            Registrar Administrador
+
+        </h1>
+
+        <!-- MENSAJE ERROR -->
+        <div id="errorMessage"
+             class="error-message"
+             style="display:none;">
+
+        </div>
+
+        <!-- FORMULARIO -->
+        <form action="../Controlador/RegisterController.php"
+              method="POST"
+              id="formRegistro">
+
+            <!-- NOMBRE -->
+            <input type="text"
+                   name="nombre_completo"
+                   placeholder="Nombre Completo"
+                   class="input-register"
+                   required>
+
+            <!-- USUARIO -->
+            <input type="text"
+                   name="usuario"
+                   placeholder="Usuario Administrador"
+                   class="input-register"
+                   required>
+
+            <!-- PASSWORD -->
+            <input type="password"
+                   name="password"
+                   placeholder="Contraseña"
+                   class="input-register"
+                   required>
+
+            <!-- EMAIL -->
+            <input type="email"
+                   name="email"
+                   placeholder="Correo Electrónico"
+                   class="input-register"
+                   required>
+
+            <!-- TELEFONO -->
+            <input type="text"
+                   name="telefono"
+                   placeholder="Teléfono"
+                   class="input-register"
+                   required>
+
+            <!-- ROL ADMIN -->
+            <input type="hidden"
+                   name="rol"
+                   value="admin">
+
+            <!-- BOTON -->
+            <button type="submit"
+                    class="btn-register">
+
+                Registrar Administrador
+
+            </button>
+
+        </form>
+
+        <!-- LOGIN -->
+        <p>
+
+            ¿Ya tienes cuenta?
+
+            <span class="toggle-link"
+                  onclick="window.location.href='login.php'">
+
+                Inicia sesión aquí
+
+            </span>
+
+        </p>
+
+    </div>
+
+    <!-- JS -->
+    <script src="../Assets/js/register.js"></script>
+
+</body>
+
+</html>

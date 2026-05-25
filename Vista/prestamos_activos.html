@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>
+        Mis Préstamos
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/prestamos_activos.css">
+
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <nav class="glass-nav fixed w-full z-50 top-0">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- IZQUIERDA -->
+                <div class="flex items-center gap-8">
+
+                    <!-- LOGO -->
+                    <a href="catalogo.php"
+                       class="flex items-center gap-3 hover:opacity-80 transition">
+
+                        <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md">
+
+                            📚
+
+                        </div>
+
+                        <span class="text-xl font-bold tracking-wider text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+                    </a>
+
+                    <!-- MENU -->
+                    <div class="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-600">
+
+                        <a href="usuario_menu.php"
+                           class="hover:text-blue-600 transition">
+
+                            Catálogo
+
+                        </a>
+
+                        <a href="reporte.php"
+                           class="text-blue-700 flex items-center gap-2 px-3 py-2 rounded-md bg-blue-50 hover:bg-blue-100 transition">
+
+                            Mis Préstamos
+
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DERECHA -->
+                <div class="flex items-center gap-4">
+
+                    <!-- NOTIFICACIONES -->
+                    <a href="notificaciones.php"
+                       class="relative p-2 text-slate-500 hover:text-blue-600 transition">
+
+                        🔔
+
+                        <span class="absolute top-1 right-1 h-2.5 w-2.5 bg-red-500 rounded-full border-2 border-white">
+
+                        </span>
+                    </a>
+
+                    <!-- PERFIL -->
+                    <a href="mis_datos.php"
+                       class="flex items-center gap-2 text-slate-700 hover:opacity-80 transition">
+
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shadow-sm border border-blue-200">
+
+                            U
+
+                        </div>
+
+                        <span class="hidden sm:block text-sm font-semibold">
+
+                            Usuario
+
+                        </span>
+                    </a>
+
+                    <!-- SALIR -->
+                    <a href="logout.php"
+                       class="ml-2 bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-red-200">
+
+                        Salir
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="flex-grow pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+
+        <!-- PANEL -->
+        <div class="glass-panel rounded-2xl shadow-xl p-6 md:p-8">
+
+            <!-- HEADER -->
+            <div class="flex items-center justify-between mb-8 border-b border-slate-100 pb-4">
+
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 flex items-center gap-3">
+
+                    📖 Préstamos Activos
+
+                </h2>
+
+                <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+
+                    0 Libros
+
+                </span>
+            </div>
+
+            <!-- ERROR -->
+            <div class="hidden mb-6 p-4 alert-danger rounded-lg flex items-center gap-2">
+
+                Error al obtener préstamos.
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left border-collapse table-loans">
+
+                    <!-- HEAD -->
+                    <thead>
+
+                        <tr class="text-slate-500 border-b border-slate-200 text-sm uppercase tracking-wider bg-slate-50">
+
+                            <th class="py-3 px-4 font-semibold rounded-tl-lg">
+
+                                Título
+
+                            </th>
+
+                            <th class="py-3 px-4 font-semibold">
+
+                                Fecha Préstamo
+
+                            </th>
+
+                            <th class="py-3 px-4 font-semibold">
+
+                                Devolución
+
+                            </th>
+
+                            <th class="py-3 px-4 font-semibold text-center">
+
+                                Tiempo Restante
+
+                            </th>
+
+                            <th class="py-3 px-4 font-semibold text-center rounded-tr-lg">
+
+                                Estado
+
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody class="text-slate-700">
+
+                        <!-- FILA DEMO -->
+                        <tr class="border-b border-slate-100 hover:bg-blue-50 transition duration-150">
+
+                            <td class="py-4 px-4 font-medium text-slate-900">
+
+                                Libro Demo
+
+                            </td>
+
+                            <td class="py-4 px-4 text-sm text-slate-600">
+
+                                01/01/2025
+
+                            </td>
+
+                            <td class="py-4 px-4 text-sm font-semibold text-slate-800">
+
+                                10/01/2025
+
+                            </td>
+
+                            <td class="py-4 px-4 text-center">
+
+                                <span class="font-mono text-sm text-slate-600">
+
+                                    5 días
+
+                                </span>
+                            </td>
+
+                            <td class="py-4 px-4 text-center">
+
+                                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border status-warning">
+
+                                    🕒 Por vencer
+
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ALERTA -->
+            <div class="hidden mt-8 p-4 alert-danger rounded-xl flex items-start gap-3 shadow-sm">
+
+                <div>
+
+                    <h4 class="font-bold">
+
+                        Acción requerida
+
+                    </h4>
+
+                    <p class="text-sm mt-1">
+
+                        Tienes libros vencidos.
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- EMPTY -->
+            <div class="hidden text-center py-16">
+
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4 text-slate-400">
+
+                    📚
+
+                </div>
+
+                <p class="text-lg text-slate-500 mb-6 font-medium">
+
+                    No tienes préstamos activos.
+
+                </p>
+
+                <a href="catalogo.php"
+                   class="btn-hover inline-flex items-center px-6 py-3 text-sm font-bold rounded-lg shadow-md text-white bg-blue-600 hover:bg-blue-700 transition">
+
+                    Explorar Catálogo
+
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-slate-200 bg-white">
+
+        Mapachtli
+
+    </footer>
+
+</body>
+</html>

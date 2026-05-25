@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Gestión Usuarios
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat]">
+
+    <!-- NAVBAR -->
+    <nav class="w-full bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/30 fixed top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg">
+
+                        👥
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-wide">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Gestión de Usuarios
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex items-center gap-4">
+
+                    <button onclick="window.location.href='admin.html'"
+                            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-5 py-2 rounded-xl font-semibold transition-all">
+
+                        ← Panel
+
+                    </button>
+
+                    <button onclick="window.location.href='../Controlador/logout.php'"
+                            class="bg-red-100 hover:bg-red-200 text-red-700 px-5 py-2 rounded-xl font-semibold transition-all">
+
+                        Salir
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="pt-32 pb-12 px-4">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- TITULO -->
+            <div class="text-center mb-10">
+
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-white text-4xl shadow-2xl mb-6">
+
+                    👤
+
+                </div>
+
+                <h2 class="text-5xl font-extrabold text-slate-800">
+
+                    Editar Usuarios
+
+                </h2>
+
+                <p class="text-slate-500 mt-3 text-lg">
+
+                    Administra usuarios registrados del sistema
+
+                </p>
+
+            </div>
+
+            <!-- MENSAJE -->
+            <div id="mensaje"
+                 class="hidden mb-6 p-4 rounded-2xl text-center font-semibold shadow-lg">
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 overflow-hidden">
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full">
+
+                        <!-- HEAD -->
+                        <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+
+                            <tr>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    ID
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    Nombre
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    Usuario
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    Correo
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    Teléfono
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left text-sm font-bold uppercase tracking-wider">
+
+                                    Rol
+
+                                </th>
+
+                                <th class="py-5 px-6 text-center text-sm font-bold uppercase tracking-wider">
+
+                                    Acciones
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <!-- BODY -->
+                        <tbody id="tablaUsuarios"
+                               class="bg-white text-slate-700">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalEditar"
+         class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl p-8 relative animate-[fadeIn_.3s_ease]">
+
+            <!-- CERRAR -->
+            <button onclick="cerrarModal()"
+                    class="absolute top-5 right-5 text-slate-400 hover:text-red-500 text-3xl transition">
+
+                ✕
+
+            </button>
+
+            <!-- TITULO -->
+            <div class="text-center mb-8">
+
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-white text-3xl shadow-xl mb-4">
+
+                    ✏️
+
+                </div>
+
+                <h2 class="text-4xl font-extrabold text-slate-800">
+
+                    Editar Usuario
+
+                </h2>
+
+                <p class="text-slate-500 mt-2">
+
+                    Actualiza información del usuario
+
+                </p>
+
+            </div>
+
+            <!-- FORM -->
+            <form id="formEditar"
+                  class="space-y-5">
+
+                <!-- ID -->
+                <input type="hidden"
+                       id="edit_id">
+
+                <!-- NOMBRE -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Nombre Completo
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_nombre"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition-all">
+
+                </div>
+
+                <!-- USUARIO -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Usuario
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_usuario"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition-all">
+
+                </div>
+
+                <!-- EMAIL -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Correo Electrónico
+
+                    </label>
+
+                    <input type="email"
+                           id="edit_email"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition-all">
+
+                </div>
+
+                <!-- TELEFONO -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Teléfono
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_telefono"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition-all">
+
+                </div>
+
+                <!-- ROL -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Rol
+
+                    </label>
+
+                    <select id="edit_rol"
+                            class="w-full border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition-all">
+
+                        <option value="admin">
+
+                            Administrador
+
+                        </option>
+
+                        <option value="bibliotecario">
+
+                            Bibliotecario
+
+                        </option>
+
+                        <option value="usuario">
+
+                            Usuario
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- BOTON -->
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-2xl font-bold text-lg shadow-xl hover:scale-[1.02] transition-all">
+
+                    Guardar Cambios
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="../Assets/js/editar_usuarios.js"></script>
+
+</body>
+
+</html>

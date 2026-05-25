@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Biblioteca Virtual MAPACHTLI
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-r from-purple-100 via-indigo-100 to-pink-100 font-[Montserrat] min-h-screen overflow-x-hidden">
+
+    <!-- ===================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================== -->
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-xl border-b border-white/30 sticky top-0 z-40">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-5">
+
+                <div class="bg-white p-2 rounded-3xl shadow-2xl">
+
+                    <img
+                        src="../Assets/img/logo.jpeg"
+                        class="w-20 h-20 object-cover rounded-2xl"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h1 class="text-5xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent">
+
+                        Biblioteca Virtual
+
+                    </h1>
+
+                    <p class="text-gray-500 text-lg">
+
+                        Sistema Inteligente MAPACHTLI
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- MENU -->
+            <nav class="flex items-center gap-8">
+
+                <!-- NOMBRE USUARIO -->
+                <div id="nombreUsuario"
+                     class="text-purple-700 font-bold text-lg">
+
+                    👋 Usuario
+
+                </div>
+
+                <!-- PERFIL -->
+                <a href="mis_datos.html"
+                   class="text-purple-700 font-bold hover:text-fuchsia-600 transition-all duration-300">
+
+                    Perfil
+
+                </a>
+
+                <!-- MIS LIBROS -->
+                <a href="mis_reservas_usuario.html"
+                   class="text-purple-700 font-bold hover:text-fuchsia-600 transition-all duration-300">
+
+                    Mis Libros
+
+                </a>
+
+                <!-- CERRAR SESION -->
+                <a href="../Controlador/cerrar_sesion.php"
+                   class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white px-6 py-3 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                    Cerrar sesión
+
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="max-w-7xl mx-auto px-6 py-14">
+
+        <!-- TITULO -->
+        <section class="text-center mb-20">
+
+            <div class="w-44 h-44 mx-auto rounded-full bg-white shadow-2xl mb-10 p-3 border-4 border-white">
+
+                <img
+                    src="../Assets/img/logo.jpeg"
+                    class="w-full h-full object-cover rounded-full"
+                >
+
+            </div>
+
+            <h2 class="text-7xl font-extrabold text-white drop-shadow-xl mb-6">
+
+                Catálogo de Libros
+
+            </h2>
+
+            <p class="text-2xl text-gray-700">
+
+                Explora nuestro catálogo inteligente MAPACHTLI
+
+            </p>
+
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- LIBROS -->
+        <!-- ===================================================== -->
+
+        <section
+            id="contenedorLibros"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+
+            <!-- LIBROS DINÁMICOS -->
+
+        </section>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer class="bg-white/70 backdrop-blur-lg text-center py-6 mt-20 shadow-inner text-gray-600 text-lg">
+
+        Biblioteca Virtual MAPACHTLI © 2026
+
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- BOTON CHAT -->
+    <!-- ===================================================== -->
+
+    <button onclick="toggleChat()"
+            class="fixed bottom-6 right-6 w-24 h-24 rounded-full shadow-2xl hover:scale-110 transition-all duration-300 z-50 animate-bounce overflow-hidden border-4 border-white">
+
+        <img
+            src="../Assets/img/mapachtli.png"
+            class="w-full h-full object-cover rounded-full"
+        >
+
+    </button>
+
+    <!-- ===================================================== -->
+    <!-- CHATBOT -->
+    <!-- ===================================================== -->
+
+    <div id="chatContainer"
+         class="fixed bottom-36 right-6 w-[430px] max-w-[95%] bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/30 hidden z-50">
+
+        <!-- HEADER -->
+        <div class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white p-5 flex justify-between items-center">
+
+            <div class="flex items-center gap-4">
+
+                <img
+                    src="../Assets/img/mapachtli.png"
+                    class="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-xl"
+                >
+
+                <div>
+
+                    <h3 class="text-3xl font-extrabold">
+
+                        MAPACHTLI IA
+
+                    </h3>
+
+                    <p class="opacity-90 text-sm">
+
+                        Ayuda Inteligente para Usuarios
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CERRAR -->
+            <button onclick="toggleChat()"
+                    class="text-5xl hover:scale-110 transition-all duration-300">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <!-- MENSAJES -->
+        <div id="chatMessages"
+             class="h-[500px] overflow-y-auto bg-slate-50 p-5 space-y-4">
+
+            <!-- MENSAJE IA -->
+            <div class="bg-purple-100 text-gray-700 p-5 rounded-3xl shadow-lg max-w-[90%]">
+
+                👋 Hola.<br><br>
+
+                🦝⚡ Soy MAPACHTLI IA.<br><br>
+
+                Puedo ayudarte con:<br><br>
+
+                📚 Recomendaciones de libros<br>
+                📖 Información de libros<br>
+                📑 Reservas<br>
+                💰 Adeudos<br>
+                📘 Libros prestados<br>
+                💻 Programación<br>
+                🤖 Inteligencia Artificial
+
+            </div>
+
+        </div>
+
+        <!-- INPUT -->
+        <div class="p-4 bg-white border-t flex gap-3">
+
+            <input type="text"
+                   id="chatInput"
+                   placeholder="Pregúntame algo..."
+                   class="flex-1 border-2 border-purple-300 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+            <button onclick="enviarMensaje()"
+                    class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white px-7 rounded-2xl hover:scale-105 transition-all duration-300 shadow-lg">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script src="../Assets/js/chat_usuario.js"></script>
+
+</body>
+
+</html>

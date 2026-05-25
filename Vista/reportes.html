@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Reportes de Libros
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FUENTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-red-50 to-orange-100 min-h-screen font-[Montserrat]">
+
+    <!-- NAVBAR -->
+    <nav class="w-full bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/30 fixed top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-red-500 to-orange-500 text-white p-3 rounded-2xl shadow-lg">
+
+                        🚨
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-wide">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Reportes de Biblioteca
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex items-center gap-4">
+
+                    <button onclick="window.location.href='admin.html'"
+                            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-5 py-2 rounded-xl font-semibold">
+
+                        ← Panel
+
+                    </button>
+
+                    <button onclick="window.location.href='../Controlador/logout.php'"
+                            class="bg-red-100 hover:bg-red-200 text-red-700 px-5 py-2 rounded-xl font-semibold">
+
+                        Salir
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="pt-32 pb-12 px-4">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- TITULO -->
+            <div class="text-center mb-10">
+
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-red-500 to-orange-500 flex items-center justify-center text-white text-4xl shadow-2xl mb-6">
+
+                    📕
+                </div>
+
+                <h2 class="text-5xl font-extrabold text-slate-800">
+
+                    Reportes de Libros
+
+                </h2>
+
+                <p class="text-slate-500 mt-3 text-lg">
+
+                    Control de incidencias y reportes de biblioteca
+
+                </p>
+
+            </div>
+
+            <!-- ESTADISTICAS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+                <!-- TOTAL -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 font-semibold">
+
+                                Total Reportes
+
+                            </p>
+
+                            <h3 id="totalReportes"
+                                class="text-4xl font-extrabold text-slate-800 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-red-100 text-red-700 p-4 rounded-2xl text-3xl">
+
+                            🚨
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LIBROS -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 font-semibold">
+
+                                Libros Reportados
+
+                            </p>
+
+                            <h3 id="librosReportados"
+                                class="text-4xl font-extrabold text-orange-600 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-orange-100 text-orange-700 p-4 rounded-2xl text-3xl">
+
+                            📚
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- USUARIOS -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 font-semibold">
+
+                                Usuarios Involucrados
+
+                            </p>
+
+                            <h3 id="usuariosReportes"
+                                class="text-4xl font-extrabold text-blue-600 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-blue-100 text-blue-700 p-4 rounded-2xl text-3xl">
+
+                            👤
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden">
+
+                <div class="p-6 border-b border-slate-200">
+
+                    <h3 class="text-2xl font-bold text-slate-800">
+
+                        Historial de Reportes
+
+                    </h3>
+
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full">
+
+                        <!-- HEAD -->
+                        <thead class="bg-gradient-to-r from-red-500 to-orange-500 text-white">
+
+                            <tr>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    ID
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Usuario
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Libro
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Reporte
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Motivo
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Fecha
+
+                                </th>
+
+                                <th class="py-5 px-6 text-center">
+
+                                    Estado
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <!-- BODY -->
+                        <tbody id="tablaReportes"
+                               class="bg-white text-slate-700">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script src="../Assets/js/reportes.js"></script>
+
+</body>
+
+</html>

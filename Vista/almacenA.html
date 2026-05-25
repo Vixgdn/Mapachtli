@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Almacén Biblioteca
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FUENTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat]">
+
+    <!-- NAVBAR -->
+    <nav class="w-full bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/30 fixed top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg">
+
+                        📚
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-wide">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Gestión de Almacén
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex items-center gap-4">
+
+                    <button onclick="window.location.href='menu.html'"
+                            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-5 py-2 rounded-xl font-semibold">
+
+                        ← Panel
+
+                    </button>
+
+                    <button onclick="window.location.href='../Controlador/cerrar_sesion.php'"
+                            class="bg-red-100 hover:bg-red-200 text-red-700 px-5 py-2 rounded-xl font-semibold">
+
+                        Salir
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="pt-32 pb-12 px-4">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- TITULO -->
+            <div class="text-center mb-10">
+
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-white text-4xl shadow-2xl mb-6">
+
+                    📦
+
+                </div>
+
+                <h2 class="text-5xl font-extrabold text-slate-800">
+
+                    Almacén de Libros
+
+                </h2>
+
+                <p class="text-slate-500 mt-3 text-lg">
+
+                    Control total del inventario de biblioteca
+
+                </p>
+
+            </div>
+
+            <!-- ESTADISTICAS -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+
+                <!-- TOTAL -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6 border border-white/30">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 text-sm font-semibold">
+
+                                Total Libros
+
+                            </p>
+
+                            <h3 id="totalLibros"
+                                class="text-4xl font-extrabold text-slate-800 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-blue-100 text-blue-700 p-4 rounded-2xl text-3xl">
+
+                            📚
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DISPONIBLES -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6 border border-white/30">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 text-sm font-semibold">
+
+                                Disponibles
+
+                            </p>
+
+                            <h3 id="librosDisponibles"
+                                class="text-4xl font-extrabold text-green-700 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-green-100 text-green-700 p-4 rounded-2xl text-3xl">
+
+                            ✅
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PRESTAMO -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6 border border-white/30">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 text-sm font-semibold">
+
+                                En Préstamo
+
+                            </p>
+
+                            <h3 id="librosPrestamo"
+                                class="text-4xl font-extrabold text-yellow-600 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-yellow-100 text-yellow-700 p-4 rounded-2xl text-3xl">
+
+                            📖
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- REPORTADOS -->
+                <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-6 border border-white/30">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <p class="text-slate-500 text-sm font-semibold">
+
+                                Reportados
+
+                            </p>
+
+                            <h3 id="librosReportados"
+                                class="text-4xl font-extrabold text-red-600 mt-2">
+
+                                0
+
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-red-100 text-red-700 p-4 rounded-2xl text-3xl">
+
+                            🚨
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 overflow-hidden">
+
+                <div class="p-6 border-b border-slate-200">
+
+                    <h3 class="text-2xl font-bold text-slate-800">
+
+                        Inventario General
+
+                    </h3>
+
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full">
+
+                        <!-- HEAD -->
+                        <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+
+                            <tr>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    ID
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Libro
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Autor
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Categoría
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Estado
+
+                                </th>
+
+                                <th class="py-5 px-6 text-left">
+
+                                    Reporte
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <!-- BODY -->
+                        <tbody id="tablaLibros"
+                               class="bg-white text-slate-700">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script src="../Assets/js/almacen.js"></script>
+
+</body>
+
+</html>

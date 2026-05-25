@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Renovaciones - Mapachtli
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/renovaciones.css">
+
+</head>
+
+<body class="flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 glass-panel border-b border-gray-200">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <div class="flex items-center gap-3">
+
+                    <a href="menu.php"
+                       class="bg-blue-600 p-2 rounded-lg text-white hover:bg-blue-700 transition flex-shrink-0 shadow-sm">
+
+                        ←
+
+                    </a>
+
+                    <div class="flex items-center gap-3">
+
+                        <img src="../Assets/img/logo.jpeg"
+                             alt="Logo"
+                             class="h-10 w-10 rounded-full object-cover border-2 border-blue-500 shadow-sm">
+
+                        <span class="text-xl font-bold tracking-wider text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+
+                    <a href="menu.php"
+                       class="text-slate-500 hover:text-blue-600 transition text-sm font-semibold hidden sm:block">
+
+                        Menú Principal
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-grow pt-28 pb-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+
+        <!-- TITULO -->
+        <header class="mb-8 text-center sm:text-left">
+
+            <h1 class="text-3xl font-bold text-slate-800 flex items-center justify-center sm:justify-start gap-3">
+
+                Gestión de Renovaciones
+
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+
+                Busca usuarios y modifica fechas de devolución.
+
+            </p>
+        </header>
+
+        <!-- PANEL -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+
+            <!-- BUSQUEDA -->
+            <div class="flex flex-col md:flex-row gap-4 mb-8 items-center bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+
+                <!-- INPUT -->
+                <div class="relative w-full md:flex-grow">
+
+                    <input type="text"
+                           id="userSearch"
+                           class="input-field w-full rounded-lg pl-10 pr-4 py-3 text-lg"
+                           placeholder="Nombre usuario o ID..."
+                           autocomplete="off">
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex gap-2 w-full md:w-auto">
+
+                    <!-- BUSCAR -->
+                    <button onclick="searchUser()"
+                            class="bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-lg transition shadow-md flex-grow md:flex-grow-0">
+
+                        Buscar
+
+                    </button>
+
+                    <!-- VOZ -->
+                    <button id="voiceCommandToggle"
+                            onclick="toggleVoiceCommand()"
+                            class="bg-white hover:bg-gray-50 text-slate-600 font-semibold py-3 px-4 rounded-lg transition border border-gray-300 shadow-sm">
+
+                        Voz
+
+                    </button>
+                </div>
+            </div>
+
+            <!-- STATUS -->
+            <div id="statusContainer"
+                 class="hidden mb-6 p-4 rounded-xl border flex items-start gap-3 transition-all duration-300">
+
+                <svg id="statusIcon"
+                     class="w-6 h-6 flex-shrink-0 mt-0.5"
+                     fill="none"
+                     stroke="currentColor"
+                     viewBox="0 0 24 24">
+
+                </svg>
+
+                <div>
+
+                    <h4 id="statusTitle"
+                        class="font-bold text-sm">
+
+                        Notificación
+
+                    </h4>
+
+                    <p id="statusText"
+                       class="text-sm opacity-90">
+
+                    </p>
+                </div>
+            </div>
+
+            <!-- RESULTADOS -->
+            <div id="userLoansTable">
+
+                <div class="text-center py-12 text-gray-400 flex flex-col items-center">
+
+                    <p class="text-lg font-medium text-slate-600">
+
+                        Búsqueda de préstamos
+
+                    </p>
+
+                    <p class="text-sm opacity-60">
+
+                        Ingresa nombre o ID.
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-gray-200 mt-auto bg-white/50">
+
+        Biblioteca Virtual Mapachtli
+
+    </footer>
+
+    <!-- JS -->
+    <script src="../Assets/js/renovaciones.js"></script>
+
+</body>
+</html>

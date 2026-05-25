@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Devoluciones - MAPACHTLI
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- TAILWIND -->
+    <!-- ===================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===================================================== -->
+    <!-- FONT -->
+    <!-- ===================================================== -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat] flex flex-col">
+
+    <!-- ===================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================== -->
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-24">
+
+                <!-- LEFT -->
+                <div class="flex items-center gap-5">
+
+                    <!-- BACK -->
+                    <a href="admin.html"
+                       class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-xl hover:scale-105 transition-all duration-300">
+
+                        ←
+
+                    </a>
+
+                    <!-- LOGO -->
+                    <div class="flex items-center gap-4">
+
+                        <img src="../Assets/img/logo.jpeg"
+                             alt="Logo"
+                             class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl">
+
+                        <div>
+
+                            <h1 class="text-4xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent">
+
+                                MAPACHTLI
+
+                            </h1>
+
+                            <p class="text-slate-500 font-semibold">
+
+                                Sistema Biblioteca Inteligente
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <button onclick="toggleVoiceCommand()"
+                        class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                    🎤 Voz IA
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="flex-grow pt-40 pb-10 px-6 max-w-7xl mx-auto w-full">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="text-center mb-14">
+
+            <div class="w-40 h-40 rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-700 flex items-center justify-center text-white text-7xl mx-auto shadow-2xl mb-8">
+
+                🔄
+
+            </div>
+
+            <h1 class="text-6xl font-extrabold text-slate-800 mb-4">
+
+                Devoluciones y Multas
+
+            </h1>
+
+            <p class="text-slate-500 text-2xl">
+
+                Gestión automática de devoluciones y multas
+
+            </p>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- PANEL -->
+        <!-- ================================================= -->
+
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/40">
+
+            <!-- ================================================= -->
+            <!-- BUSQUEDA -->
+            <!-- ================================================= -->
+
+            <div class="flex flex-col lg:flex-row gap-5 items-center mb-10">
+
+                <!-- INPUT -->
+                <div class="relative flex-grow w-full">
+
+                    <input type="number"
+                           id="userSearch"
+                           class="w-full border-2 border-gray-200 rounded-2xl px-6 py-5 text-lg outline-none focus:ring-4 focus:ring-purple-300"
+                           placeholder="🔎 Ingresa ID usuario"
+                           autocomplete="off">
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex gap-3 w-full lg:w-auto">
+
+                    <!-- BTN -->
+                    <button onclick="searchUser()"
+                            class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white font-bold py-5 px-8 rounded-2xl transition-all duration-300 shadow-xl hover:scale-105 w-full lg:w-auto">
+
+                        Buscar
+
+                    </button>
+
+                    <!-- VOZ -->
+                    <button onclick="toggleVoiceCommand()"
+                            class="bg-white hover:bg-gray-100 text-gray-700 font-bold py-5 px-6 rounded-2xl transition border border-gray-300 shadow-lg">
+
+                        🎤
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- STATUS -->
+            <!-- ================================================= -->
+
+            <div id="statusContainer"
+                 class="hidden mb-8 p-5 rounded-2xl border shadow-lg transition-all duration-300">
+
+                <div class="flex items-center gap-4">
+
+                    <!-- ICON -->
+                    <div id="statusIcon"
+                         class="text-3xl">
+
+                        🔔
+
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div>
+
+                        <h4 id="statusTitle"
+                            class="font-extrabold text-lg">
+
+                            Estado
+
+                        </h4>
+
+                        <p id="statusText"
+                           class="text-sm opacity-90">
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- TABLA -->
+            <!-- ================================================= -->
+
+            <div id="userLoansTable"
+                 class="overflow-x-auto">
+
+                <!-- CONTENIDO DINAMICO -->
+
+                <div class="text-center py-16 text-gray-400">
+
+                    <div class="text-7xl mb-5">
+
+                        📚
+
+                    </div>
+
+                    <p class="text-2xl font-bold text-gray-600">
+
+                        Esperando búsqueda...
+
+                    </p>
+
+                    <p class="text-lg opacity-70 mt-2">
+
+                        Ingresa un ID de usuario para buscar préstamos.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-gray-200 bg-white/50 mt-auto">
+
+        © 2026 Biblioteca Virtual MAPACHTLI
+
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- AUDIO -->
+    <!-- ===================================================== -->
+
+    <audio id="notificationSound">
+
+        <source src="../Assets/audio/notificacion.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script src="../Assets/js/devoluciones.js"></script>
+
+</body>
+
+</html>

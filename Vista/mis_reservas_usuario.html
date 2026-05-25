@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Mis Reservas
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- TAILWIND -->
+    <!-- ===================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===================================================== -->
+    <!-- FONTS -->
+    <!-- ===================================================== -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ===================================================== -->
+    <!-- CSS -->
+    <!-- ===================================================== -->
+
+    <link rel="stylesheet"
+          href="../Assets/css/mis_reservas_usuario.css">
+
+</head>
+
+<body class="bg-gradient-to-r from-purple-100 via-indigo-100 to-pink-100 min-h-screen font-[Montserrat]">
+
+    <!-- ===================================================== -->
+    <!-- CONTENEDOR -->
+    <!-- ===================================================== -->
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="flex justify-between items-center mb-10 flex-wrap gap-5">
+
+            <!-- TITULO -->
+            <div>
+
+                <h1 class="text-5xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent drop-shadow-lg">
+
+                    📚 Mis Reservas
+
+                </h1>
+
+                <p class="text-gray-600 text-lg mt-2">
+
+                    Consulta tus libros reservados y prestados
+
+                </p>
+
+            </div>
+
+            <!-- BOTON -->
+            <a href="menu_usuario.html"
+               class="bg-gradient-to-r from-gray-700 to-gray-900 hover:scale-105 transition-all duration-300 text-white font-bold py-3 px-6 rounded-2xl shadow-xl">
+
+                ← Volver al Menú
+
+            </a>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- CARD -->
+        <!-- ================================================= -->
+
+        <div class="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl overflow-hidden border border-white/40">
+
+            <!-- ================================================= -->
+            <!-- TABLA -->
+            <!-- ================================================= -->
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full">
+
+                    <!-- HEAD -->
+                    <thead class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white">
+
+                        <tr>
+
+                            <th class="py-5 px-6 text-left text-lg">
+
+                                ID Reserva
+
+                            </th>
+
+                            <th class="py-5 px-6 text-left text-lg">
+
+                                Libro
+
+                            </th>
+
+                            <th class="py-5 px-6 text-left text-lg">
+
+                                Fecha Reserva
+
+                            </th>
+
+                            <th class="py-5 px-6 text-left text-lg">
+
+                                Estado
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody id="tablaReservas"
+                           class="text-gray-700">
+
+                        <!-- DATOS DINAMICOS -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- EMPTY -->
+            <!-- ================================================= -->
+
+            <div id="sinReservas"
+                 class="hidden text-center text-gray-500 p-12">
+
+                <div class="text-7xl mb-5">
+
+                    📭
+
+                </div>
+
+                <h2 class="text-3xl font-bold mb-3">
+
+                    No tienes reservas
+
+                </h2>
+
+                <p class="text-lg">
+
+                    Aún no has reservado ningún libro.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        // =====================================================
+        // CARGAR RESERVAS
+        // =====================================================
+
+        async function cargarReservas() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "../Controlador/MisReservasController.php"
+                    );
+
+                const data =
+                    await response.json();
+
+                console.log(data);
+
+                // =================================================
+                // VALIDAR
+                // =================================================
+
+                if (!data.success) {
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+                // =================================================
+                // TABLA
+                // =================================================
+
+                const tabla =
+                    document.getElementById(
+                        "tablaReservas"
+                    );
+
+                const sinReservas =
+                    document.getElementById(
+                        "sinReservas"
+                    );
+
+                tabla.innerHTML = "";
+
+                // =================================================
+                // SIN DATOS
+                // =================================================
+
+                if (
+
+                    data.reservas.length === 0
+
+                ) {
+
+                    sinReservas.classList.remove(
+                        "hidden"
+                    );
+
+                    return;
+                }
+
+                // =================================================
+                // RECORRER
+                // =================================================
+
+                data.reservas.forEach(reserva => {
+
+                    let badge = '';
+
+                    // =============================================
+                    // ESTADOS
+                    // =============================================
+
+                    if (
+
+                        reserva.estado === 'pendiente'
+
+                    ) {
+
+                        badge = `
+
+                            <span class="bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full font-bold">
+
+                                ⏳ Pendiente
+
+                            </span>
+
+                        `;
+                    }
+
+                    else if (
+
+                        reserva.estado === 'prestado'
+
+                    ) {
+
+                        badge = `
+
+                            <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-bold">
+
+                                📘 Prestado
+
+                            </span>
+
+                        `;
+                    }
+
+                    else {
+
+                        badge = `
+
+                            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
+
+                                ✅ Devuelto
+
+                            </span>
+
+                        `;
+                    }
+
+                    // =============================================
+                    // TABLA
+                    // =============================================
+
+                    tabla.innerHTML += `
+
+                        <tr class="border-b hover:bg-purple-50 transition-all duration-300">
+
+                            <td class="py-5 px-6 font-bold">
+
+                                #${reserva.id}
+
+                            </td>
+
+                            <td class="py-5 px-6 font-semibold">
+
+                                ${reserva.title}
+
+                            </td>
+
+                            <td class="py-5 px-6">
+
+                                ${reserva.fecha_reserva}
+
+                            </td>
+
+                            <td class="py-5 px-6">
+
+                                ${badge}
+
+                            </td>
+
+                        </tr>
+
+                    `;
+                });
+
+            } catch(error) {
+
+                console.log(error);
+            }
+        }
+
+        // =====================================================
+        // INICIAR
+        // =====================================================
+
+        window.onload = () => {
+
+            cargarReservas();
+        };
+
+    </script>
+
+</body>
+</html>

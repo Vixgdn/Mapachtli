@@ -1,0 +1,82 @@
+body,
+html {
+
+    height: 100%;
+
+    margin: 0;
+
+    font-family:
+        "Montserrat",
+        sans-serif;
+
+    background:
+        url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1920&q=80')
+        no-repeat center center fixed;
+
+    background-size: cover;
+
+    background-color: #1f1f1f;
+
+    background-blend-mode: soft-light;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+/* Card login */
+.login-card {
+
+    background:
+        rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(12px);
+
+    color: #f0f0f0;
+
+    text-align: center;
+
+    border:
+        1px solid rgba(255,255,255,0.3);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Inputs */
+.login-input {
+
+    background:
+        rgba(255,255,255,0.2);
+
+    color: white;
+
+    transition: all 0.3s ease;
+}
+
+.login-input::placeholder {
+
+    color: rgba(255,255,255,0.8);
+}
+
+.login-input:focus {
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(244,114,182,0.5);
+}
+
+/* Botón */
+.login-btn {
+
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+
+    transform: translateY(-2px);
+}

@@ -1,0 +1,145 @@
+body {
+
+    font-family:
+        'Montserrat',
+        sans-serif;
+
+    background-color:
+        #f4f4ff;
+
+    min-height:
+        100vh;
+
+    padding:
+        20px;
+}
+
+/* Contenedor */
+.container-custom {
+
+    max-width:
+        900px;
+
+    margin:
+        auto;
+
+    padding:
+        2rem;
+
+    background:
+        white;
+
+    border-radius:
+        1rem;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+.title-page {
+
+    font-size:
+        2rem;
+
+    font-weight:
+        700;
+
+    color:
+        #333;
+
+    margin-bottom:
+        1.5rem;
+}
+
+/* Tabla */
+.table-custom {
+
+    width:
+        100%;
+
+    border-collapse:
+        collapse;
+
+    margin-top:
+        1rem;
+}
+
+.table-custom th,
+.table-custom td {
+
+    padding:
+        14px 16px;
+
+    text-align:
+        left;
+
+    border-bottom:
+        1px solid #e5e7eb;
+}
+
+.table-custom th {
+
+    background:
+        #5a67d8;
+
+    color:
+        white;
+
+    font-size:
+        0.85rem;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        1px;
+}
+
+/* Hover */
+.table-custom tbody tr {
+
+    transition:
+        all 0.2s ease;
+}
+
+.table-custom tbody tr:hover {
+
+    background:
+        #f9fafb;
+}
+
+/* Badge */
+.badge-pending {
+
+    background:
+        #fef3c7;
+
+    color:
+        #92400e;
+
+    font-size:
+        0.75rem;
+
+    font-weight:
+        600;
+
+    padding:
+        0.35rem 0.7rem;
+
+    border-radius:
+        999px;
+}
+
+/* Botón */
+.btn-back {
+
+    transition:
+        all 0.3s ease;
+}
+
+.btn-back:hover {
+
+    transform:
+        translateY(-2px);
+}

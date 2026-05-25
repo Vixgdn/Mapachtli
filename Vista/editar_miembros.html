@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Gestión de Usuarios
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/editar_miembros.css">
+
+</head>
+
+<body class="flex flex-col">
+
+    <!-- NAV -->
+    <nav class="fixed w-full z-50 top-0 glass-panel border-b border-gray-200">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <div class="flex items-center gap-3">
+
+                    <a href="menu.php"
+                       class="bg-blue-600 p-2 rounded-lg text-white hover:bg-blue-700 transition">
+
+                        ←
+
+                    </a>
+
+                    <div class="flex items-center gap-3">
+
+                        <img src="../Assets/img/logo.jpeg"
+                             alt="Logo"
+                             class="h-10 w-10 rounded-full object-cover">
+
+                        <span class="text-xl font-bold text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+
+                    <a href="editarMiembros.php"
+                       class="text-blue-600 font-bold hover:underline text-sm">
+
+                        Lista de Miembros
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-grow pt-28 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+
+        <!-- LISTA -->
+        <?php if (!$modo_edicion): ?>
+
+            <header class="mb-8">
+
+                <h1 class="text-3xl font-bold text-slate-800">
+
+                    Directorio de Miembros
+
+                </h1>
+
+                <p class="text-slate-500 mt-2">
+
+                    Seleccione un usuario para editar.
+
+                </p>
+            </header>
+
+            <!-- TABLA -->
+            <div class="glass-panel rounded-2xl p-6 overflow-hidden">
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-left border-collapse">
+
+                        <thead class="bg-slate-100">
+
+                            <tr>
+
+                                <th class="p-4">
+                                    Foto
+                                </th>
+
+                                <th class="p-4">
+                                    Control
+                                </th>
+
+                                <th class="p-4">
+                                    Nombre
+                                </th>
+
+                                <th class="p-4">
+                                    Carrera
+                                </th>
+
+                                <th class="p-4">
+                                    Correo
+                                </th>
+
+                                <th class="p-4">
+                                    Acción
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <?php if ($lista_estudiantes && $lista_estudiantes->num_rows > 0): ?>
+
+                                <?php while($row = $lista_estudiantes->fetch_assoc()): ?>
+
+                                    <tr>
+
+                                        <!-- FOTO -->
+                                        <td class="p-4">
+
+                                            <div class="h-10 w-10 rounded-full overflow-hidden bg-gray-200">
+
+                                                <?php if (!empty($row['foto'])): ?>
+
+                                                    <img
+                                                        src="data:image/jpeg;base64,<?php echo base64_encode($row['foto']); ?>"
+                                                        class="h-full w-full object-cover">
+
+                                                <?php endif; ?>
+
+                                            </div>
+                                        </td>
+
+                                        <!-- CONTROL -->
+                                        <td class="p-4">
+
+                                            <?php echo htmlspecialchars($row['numero_control']); ?>
+
+                                        </td>
+
+                                        <!-- NOMBRE -->
+                                        <td class="p-4">
+
+                                            <?php echo htmlspecialchars($row['nombre']); ?>
+
+                                        </td>
+
+                                        <!-- CARRERA -->
+                                        <td class="p-4">
+
+                                            <?php echo htmlspecialchars($row['carrera']); ?>
+
+                                        </td>
+
+                                        <!-- EMAIL -->
+                                        <td class="p-4">
+
+                                            <?php echo htmlspecialchars($row['email']); ?>
+
+                                        </td>
+
+                                        <!-- EDITAR -->
+                                        <td class="p-4">
+
+                                            <a href="?id=<?php echo $row['id']; ?>"
+                                               class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg">
+
+                                                Editar
+
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                <?php endwhile; ?>
+
+                            <?php endif; ?>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        <!-- EDITAR -->
+        <?php elseif ($modo_edicion && $estudiante): ?>
+
+            <header class="mb-8">
+
+                <a href="editarMiembros.php"
+                   class="text-blue-500 hover:underline">
+
+                    ← Volver
+
+                </a>
+
+                <h1 class="text-3xl font-bold text-slate-800 mt-2">
+
+                    Editando:
+                    <?php echo htmlspecialchars($estudiante['nombre']); ?>
+
+                </h1>
+            </header>
+
+            <!-- GRID -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+                <!-- FOTO -->
+                <div class="lg:col-span-4">
+
+                    <div class="glass-panel rounded-2xl p-6 text-center">
+
+                        <div class="foto-wrapper rounded-xl h-64 w-full flex items-center justify-center mb-6 cursor-pointer"
+                             onclick="document.getElementById('foto_upload').click()">
+
+                            <!-- FOTO -->
+                            <?php if (!empty($estudiante['foto'])): ?>
+
+                                <img id="foto_alumno"
+                                     src="data:image/jpeg;base64,<?php echo base64_encode($estudiante['foto']); ?>"
+                                     class="h-full w-full object-cover rounded-xl">
+
+                            <?php else: ?>
+
+                                <img id="foto_alumno"
+                                     src=""
+                                     class="hidden h-full w-full object-cover rounded-xl">
+
+                                <div id="foto_placeholder">
+
+                                    Sin Foto
+
+                                </div>
+
+                            <?php endif; ?>
+                        </div>
+
+                        <!-- INPUT -->
+                        <input type="file"
+                               id="foto_upload"
+                               accept="image/*"
+                               class="hidden">
+
+                        <!-- BOTON -->
+                        <button onclick="document.getElementById('foto_upload').click()"
+                                class="w-full bg-slate-100 hover:bg-slate-200 py-2 rounded-lg">
+
+                            Cambiar Foto
+
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FORM -->
+                <div class="lg:col-span-8">
+
+                    <div class="glass-panel rounded-2xl p-6 sm:p-8">
+
+                        <!-- STATUS -->
+                        <div id="status-container"
+                             class="hidden mb-6 p-4 rounded-xl border">
+
+                            <p id="status-message"
+                               class="text-sm font-medium">
+
+                            </p>
+                        </div>
+
+                        <!-- FORMULARIO -->
+                        <form id="form-data"
+                              class="space-y-6">
+
+                            <input type="hidden"
+                                   name="id_estudiante"
+                                   value="<?php echo $estudiante['id']; ?>">
+
+                            <!-- GRID -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                                <!-- CONTROL -->
+                                <div>
+
+                                    <label class="block mb-2">
+
+                                        No. Control
+
+                                    </label>
+
+                                    <input type="text"
+                                           readonly
+                                           value="<?php echo htmlspecialchars($estudiante['numero_control']); ?>"
+                                           class="input-field w-full rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <!-- NOMBRE -->
+                                <div>
+
+                                    <label class="block mb-2">
+
+                                        Nombre
+
+                                    </label>
+
+                                    <input type="text"
+                                           readonly
+                                           value="<?php echo htmlspecialchars($estudiante['nombre']); ?>"
+                                           class="input-field w-full rounded-lg px-4 py-3">
+
+                                </div>
+
+                                <!-- TELEFONO -->
+                                <div>
+
+                                    <label class="block mb-2">
+
+                                        Teléfono
+
+                                    </label>
+
+                                    <input type="tel"
+                                           name="telefono"
+                                           value="<?php echo htmlspecialchars($estudiante['telefono']); ?>"
+                                           class="input-field w-full rounded-lg px-4 py-3"
+                                           required>
+
+                                </div>
+
+                                <!-- EMAIL -->
+                                <div>
+
+                                    <label class="block mb-2">
+
+                                        Correo
+
+                                    </label>
+
+                                    <input type="email"
+                                           name="correo"
+                                           value="<?php echo htmlspecialchars($estudiante['email']); ?>"
+                                           class="input-field w-full rounded-lg px-4 py-3"
+                                           required>
+
+                                </div>
+                            </div>
+
+                            <!-- BOTONES -->
+                            <div class="pt-6 flex gap-4">
+
+                                <!-- GUARDAR -->
+                                <button type="submit"
+                                        class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg">
+
+                                    Guardar Cambios
+
+                                </button>
+
+                                <!-- CANCELAR -->
+                                <a href="editarMiembros.php"
+                                   class="bg-gray-200 hover:bg-gray-300 text-slate-700 py-3 px-6 rounded-lg flex items-center justify-center">
+
+                                    Cancelar
+
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        <!-- ERROR -->
+        <?php else: ?>
+
+            <div class="bg-red-100 p-6 rounded-xl text-center text-red-700">
+
+                Usuario no encontrado
+
+            </div>
+
+        <?php endif; ?>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm bg-white/50 border-t border-gray-200 mt-auto">
+
+        &copy;
+        <?php echo date('Y'); ?>
+
+        Biblioteca Virtual Mapachtli
+
+    </footer>
+
+    <!-- JS -->
+    <script src="../Assets/js/editar_miembros.js"></script>
+
+</body>
+</html>

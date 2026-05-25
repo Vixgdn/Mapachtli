@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Mis Préstamos
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/reporte.css">
+
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <header class="glass-nav sticky top-0 z-50 p-4 flex justify-between items-center">
+
+        <!-- LOGO -->
+        <h1 class="text-xl font-extrabold text-purple-700">
+
+            Biblioteca Virtual
+
+        </h1>
+
+        <!-- NAV -->
+        <nav class="flex items-center space-x-4">
+
+            <a href="menu_usuario.html"
+               class="text-gray-700 hover:text-purple-600 font-semibold transition">
+
+                Catálogo
+
+            </a>
+
+            <a href="mis_datos.html"
+               class="text-gray-700 hover:text-purple-600 font-semibold transition">
+
+                Mi Perfil
+
+            </a>
+
+            <a href="logout.php"
+               class="bg-purple-600 text-white px-3 py-1 rounded-lg hover:bg-purple-700 transition font-semibold">
+
+                Cerrar Sesión
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-grow">
+
+        <div class="container mx-auto max-w-5xl main-panel p-8 mt-10 mb-10">
+
+            <!-- TITULO -->
+            <h2 class="text-4xl font-bold text-purple-700 mb-8 border-b border-purple-300 pb-3 text-center">
+
+                📚 Mis Préstamos Activos
+
+            </h2>
+
+            <!-- MENSAJE -->
+            <?php if (!empty($mensaje_accion)): ?>
+
+                <div class="bg-green-100 text-green-800 p-4 rounded-xl mb-6 text-center font-semibold">
+
+                    <?php echo htmlspecialchars($mensaje_accion); ?>
+
+                </div>
+
+            <?php endif; ?>
+
+            <!-- TABLA -->
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-200">
+
+                <table class="min-w-full divide-y divide-gray-200 table-hover">
+
+                    <!-- HEAD -->
+                    <thead class="bg-purple-100">
+
+                        <tr>
+
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+
+                                Título
+
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+
+                                Autor
+
+                            </th>
+
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+
+                                Fecha Préstamo
+
+                            </th>
+
+                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-700 uppercase tracking-wider">
+
+                                Acciones
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- BODY -->
+                    <tbody class="bg-white divide-y divide-gray-200">
+
+                        <?php if (!empty($libros_prestados)): ?>
+
+                            <?php foreach ($libros_prestados as $libro): ?>
+
+                                <tr>
+
+                                    <!-- TITULO -->
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+
+                                        <?php echo htmlspecialchars($libro['title']); ?>
+
+                                    </td>
+
+                                    <!-- AUTOR -->
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+
+                                        <?php echo htmlspecialchars($libro['author']); ?>
+
+                                    </td>
+
+                                    <!-- FECHA -->
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+
+                                        <?php echo htmlspecialchars($libro['fecha_prestamo']); ?>
+
+                                    </td>
+
+                                    <!-- ACCIONES -->
+                                    <td class="px-6 py-4 whitespace-nowrap text-center flex justify-center gap-2">
+
+                                        <!-- RENOVAR -->
+                                        <form method="POST">
+
+                                            <input type="hidden"
+                                                   name="renovar_prestamo_id"
+                                                   value="<?php echo $libro['prestamo_id']; ?>">
+
+                                            <button type="submit"
+                                                    class="btn-action bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-semibold">
+
+                                                Renovar
+
+                                            </button>
+
+                                        </form>
+
+                                        <!-- DEVOLVER -->
+                                        <form method="POST">
+
+                                            <input type="hidden"
+                                                   name="devolver_prestamo_id"
+                                                   value="<?php echo $libro['prestamo_id']; ?>">
+
+                                            <input type="hidden"
+                                                   name="libro_id_devuelto"
+                                                   value="<?php echo $libro['libro_id']; ?>">
+
+                                            <button type="submit"
+                                                    class="btn-action bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-xs font-semibold">
+
+                                                Devolver
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <!-- SIN PRESTAMOS -->
+                            <tr>
+
+                                <td colspan="4"
+                                    class="text-center py-8 text-gray-500 font-semibold">
+
+                                    No tienes préstamos activos.
+
+                                </td>
+
+                            </tr>
+
+                        <?php endif; ?>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- VOLVER -->
+            <a href="usuario_menu.html"
+               class="block text-center mt-10 text-purple-600 hover:text-purple-800 font-semibold text-lg">
+
+                ← Volver al Catálogo
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white bg-opacity-90 text-center p-4 mt-12 rounded-t-lg shadow-inner text-gray-600">
+
+        Biblioteca Virtual Mapachtli
+
+    </footer>
+
+</body>
+</html>

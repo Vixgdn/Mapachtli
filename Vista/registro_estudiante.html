@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro Estudiante</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../Assets/css/registro_estudiante.css">
+
+</head>
+
+<body class="flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 glass-panel border-b border-gray-200">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <div class="flex items-center gap-3">
+
+                    <a href="menu.php" class="bg-blue-600 p-2 rounded-lg text-white hover:bg-blue-700 transition">
+
+                        ←
+
+                    </a>
+
+                    <div class="flex items-center gap-3">
+
+                        <img src="../Assets/img/logo.jpeg" alt="Logo" class="h-10 w-10 rounded-full object-cover">
+
+                        <span class="text-xl font-bold text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-grow pt-28 pb-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
+
+        <!-- TITULO -->
+        <header class="mb-8">
+
+            <h1 class="text-3xl font-bold text-slate-800">
+
+                Registro de Estudiante
+
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+
+                Escanea la credencial o captura manualmente.
+
+            </p>
+
+        </header>
+
+        <!-- GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- FOTO -->
+            <div class="lg:col-span-4">
+
+                <div class="glass-panel rounded-2xl p-6 text-center">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">
+
+                        Fotografía
+
+                    </h3>
+
+                    <!-- CONTENEDOR FOTO -->
+                    <div class="foto-wrapper rounded-xl h-64 w-full flex items-center justify-center mb-6 group cursor-pointer"
+                        onclick="document.getElementById('foto_upload').click()">
+
+                        <!-- FOTO -->
+                        <img id="foto_alumno" src="" alt="Vista previa"
+                            class="h-full w-full object-cover hidden rounded-xl">
+
+                        <!-- PLACEHOLDER -->
+                        <div id="foto_placeholder" class="text-gray-400 flex flex-col items-center p-4">
+
+                            <span>
+
+                                Click para subir foto
+
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- INPUT FOTO -->
+                    <input type="file" id="foto_upload" accept="image/*" class="hidden">
+
+                    <!-- BOTON -->
+                    <button type="button" onclick="document.getElementById('foto_upload').click()"
+                        class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 px-4 rounded-lg">
+
+                        Seleccionar Archivo
+
+                    </button>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="lg:col-span-8">
+
+                <div class="glass-panel rounded-2xl p-6 sm:p-8">
+
+                    <!-- STATUS -->
+                    <div id="status-container" class="hidden mb-6 p-4 rounded-xl border">
+
+                        <h4 id="status-title" class="font-bold text-sm">
+
+                        </h4>
+
+                        <p id="status-message" class="text-sm">
+
+                        </p>
+                    </div>
+
+                    <!-- FORMULARIO -->
+                    <form id="form-data" class="space-y-6">
+
+                        <!-- DATOS -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                            <!-- CONTROL -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    Número de Control
+
+                                </label>
+
+                                <input type="text" id="nc" name="numero_control" readonly
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+
+                            <!-- CURP -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    CURP
+
+                                </label>
+
+                                <input type="text" id="curp" name="curp" readonly
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+
+                            <!-- NOMBRE -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    Nombre
+
+                                </label>
+
+                                <input type="text" id="nombre" name="nombre" readonly
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+
+                            <!-- CARRERA -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    Carrera
+
+                                </label>
+
+                                <input type="text" id="carrera" name="carrera" readonly
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+
+                            <!-- TELEFONO -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    Teléfono
+
+                                </label>
+
+                                <input type="tel" id="telefono" name="telefono"
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+
+                            <!-- CORREO -->
+                            <div>
+
+                                <label class="block mb-2">
+
+                                    Correo
+
+                                </label>
+
+                                <input type="email" id="correo" name="correo" readonly
+                                    class="input-field w-full rounded-lg px-4 py-3">
+
+                            </div>
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="pt-6 flex flex-col sm:flex-row gap-4">
+
+                            <!-- GUARDAR -->
+                            <button type="submit"
+                                class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg">
+
+                                Guardar Registro
+
+                            </button>
+
+                            <!-- CANCELAR -->
+                            <button type="button" onclick="window.location.href='menu.php'"
+                                class="bg-gray-200 hover:bg-gray-300 text-slate-700 py-3 px-6 rounded-lg">
+
+                                Cancelar
+
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-gray-200 mt-auto bg-white/50">
+
+        &copy;
+        <?php echo date('Y'); ?>
+
+        Biblioteca Virtual Mapachtli
+
+    </footer>
+
+    <!-- JS -->
+    <script src="../Assets/js/registro_estudiante.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+body {
+
+    font-family:
+        'Arial',
+        sans-serif;
+
+    background-color:
+        #f7f7f7;
+
+    margin:
+        0;
+
+    padding:
+        20px;
+}
+
+/* Contenedor */
+.container-register {
+
+    max-width:
+        700px;
+
+    margin:
+        auto;
+
+    background:
+        white;
+
+    padding:
+        30px;
+
+    border-radius:
+        10px;
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+.title-register {
+
+    text-align:
+        center;
+
+    font-size:
+        24px;
+
+    margin-bottom:
+        20px;
+
+    color:
+        #333;
+}
+
+/* Header credencial */
+.cred-header {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        20px;
+}
+
+/* Logo */
+.logo {
+
+    width:
+        50px;
+
+    margin-right:
+        10px;
+}
+
+/* Nombre biblioteca */
+.library-name {
+
+    font-size:
+        18px;
+
+    font-weight:
+        bold;
+}
+
+/* Foto */
+#credPhoto {
+
+    width:
+        100px;
+
+    height:
+        100px;
+
+    border-radius:
+        50%;
+
+    margin:
+        10px 0;
+
+    object-fit:
+        cover;
+
+    border:
+        3px solid #4CAF50;
+}
+
+/* Info */
+.cred-details {
+
+    margin-left:
+        20px;
+}
+
+/* Botón */
+.btn-menu {
+
+    width:
+        100%;
+
+    padding:
+        12px;
+
+    border-radius:
+        5px;
+
+    border:
+        1px solid #ddd;
+
+    font-size:
+        16px;
+
+    background-color:
+        #4CAF50;
+
+    color:
+        white;
+
+    cursor:
+        pointer;
+
+    font-weight:
+        bold;
+
+    transition:
+        background-color 0.3s ease;
+}
+
+.btn-menu:hover {
+
+    background-color:
+        #45a049;
+}
+
+/* Mensaje */
+.success-message {
+
+    color:
+        green;
+
+    text-align:
+        center;
+
+    font-weight:
+        bold;
+
+    margin-bottom:
+        15px;
+}

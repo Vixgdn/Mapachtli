@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Sistema Gestor Biblioteca
+    </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/index.css">
+
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div class="container"
+         id="loginScreen">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <img src="../Assets/img/logo.png"
+                 alt="Logo">
+
+        </div>
+
+        <!-- TITULO -->
+        <h1>
+
+            Iniciar Sesión
+
+        </h1>
+
+        <!-- FORM -->
+        <form id="loginForm">
+
+            <input type="text"
+                   id="username"
+                   placeholder="Usuario"
+                   required>
+
+            <input type="password"
+                   id="password"
+                   placeholder="Contraseña"
+                   required>
+
+            <button type="submit">
+
+                Iniciar Sesión
+
+            </button>
+        </form>
+
+        <!-- LINK -->
+        <p>
+
+            ¿No tienes cuenta?
+
+            <a href="#"
+               onclick="showRegister()">
+
+                Regístrate aquí
+
+            </a>
+        </p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="container"
+         id="registerScreen"
+         style="display:none;">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <img src="../Assets/img/logo.png"
+                 alt="Logo">
+
+        </div>
+
+        <!-- TITULO -->
+        <h1>
+
+            Registro
+
+        </h1>
+
+        <!-- FORM -->
+        <form id="registerForm">
+
+            <input type="text"
+                   id="newUsername"
+                   placeholder="Usuario"
+                   required>
+
+            <input type="password"
+                   id="newPassword"
+                   placeholder="Contraseña"
+                   required>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Email"
+                   required>
+
+            <button type="submit">
+
+                Registrarse
+
+            </button>
+        </form>
+
+        <!-- LINK -->
+        <p>
+
+            ¿Ya tienes cuenta?
+
+            <a href="#"
+               onclick="showLogin()">
+
+                Inicia sesión aquí
+
+            </a>
+        </p>
+    </div>
+
+    <!-- MENU -->
+    <div class="container"
+         id="menuScreen"
+         style="display:none;">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <img src="../Assets/img/logo.png"
+                 alt="Logo">
+
+        </div>
+
+        <!-- TITULO -->
+        <h1>
+
+            Menú Principal
+
+        </h1>
+
+        <!-- LOGOUT -->
+        <div class="logout"
+             onclick="logout()">
+
+            Cerrar Sesión
+
+        </div>
+
+        <!-- OPCIONES -->
+        <div class="menu-options">
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='addBook.html'">
+
+                <img src="../Assets/img/agregar.png"
+                     alt="Agregar">
+
+                <p>
+
+                    Agregar Libro
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='addUser.html'">
+
+                <img src="../Assets/img/agregar-usuario.png"
+                     alt="Usuario">
+
+                <p>
+
+                    Agregar Usuario
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='manageLoans.html'">
+
+                <img src="../Assets/img/libro.png"
+                     alt="Prestamos">
+
+                <p>
+
+                    Préstamos
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='manageReturns.html'">
+
+                <img src="../Assets/img/libro1.png"
+                     alt="Devoluciones">
+
+                <p>
+
+                    Devoluciones
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='manageRenewals.html'">
+
+                <img src="../Assets/img/libro-magico.png"
+                     alt="Renovaciones">
+
+                <p>
+
+                    Renovaciones
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='editarMiembros.html'">
+
+                <img src="../Assets/img/usuario.png"
+                     alt="Miembros">
+
+                <p>
+
+                    Editar Miembros
+
+                </p>
+            </div>
+
+            <!-- ITEM -->
+            <div class="menu-item"
+                 onclick="window.location.href='editBooks.html'">
+
+                <img src="../Assets/img/escribiendo.png"
+                     alt="Libros">
+
+                <p>
+
+                    Editar Libros
+
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="../Assets/js/index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escáner</title>
+    <style>
+        body { margin: 0; background-color: #000; }
+        #reader { width: 100vw; height: 100vh; }
+        #status { position: fixed; top: 20px; left: 20px; right: 20px; padding: 15px; font-size: 1.2em; color: white; border-radius: 8px; text-align: center; opacity: 0; transition: opacity 0.5s; z-index: 100; }
+        .success { background-color: #28a745; }
+        .error { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div id="reader"></div>
+    <div id="status"></div>
+
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script>
+        const statusDiv = document.getElementById('status');
+        let isScanning = true;
+
+        function onScanSuccess(decodedText, decodedResult) {
+            if (!isScanning) return;
+            isScanning = false;
+            
+            // Enviar QR al 'api.php' (Trabajo 1)
+            fetch('api.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ qr_data: decodedText })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showStatus(data.message, data.status); // Muestra "Enviado al monitor"
+            })
+            .catch(err => {
+                showStatus('Error de red', 'error');
+            })
+            .finally(() => {
+                // Reactivamos el escáner después de 2 seg
+                setTimeout(() => { isScanning = true; }, 2000);
+            });
+        }
+
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = type;
+            statusDiv.style.opacity = 1;
+            setTimeout(() => { statusDiv.style.opacity = 0; }, 2000);
+        }
+
+        var html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", { fps: 10, qrbox: { width: 250, height: 250 } });
+        
+        html5QrcodeScanner.render(onScanSuccess);
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+body {
+
+    font-family:
+        'Montserrat',
+        sans-serif;
+
+    background-color:
+        #f8fafc;
+
+    color:
+        #1e293b;
+
+    min-height:
+        100vh;
+}
+
+/* Navbar */
+.glass-nav {
+
+    background:
+        rgba(255,255,255,0.85);
+
+    backdrop-filter:
+        blur(12px);
+
+    border-bottom:
+        1px solid
+        rgba(226,232,240,0.8);
+}
+
+/* Panel */
+.glass-panel {
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid #e2e8f0;
+
+    box-shadow:
+        0 4px 6px -1px
+        rgba(0,0,0,0.05),
+
+        0 2px 4px -1px
+        rgba(0,0,0,0.03);
+}
+
+/* Foto perfil */
+.profile-pic-container {
+
+    width:
+        150px;
+
+    height:
+        150px;
+
+    border-radius:
+        50%;
+
+    border:
+        4px solid #ffffff;
+
+    overflow:
+        hidden;
+
+    margin:
+        0 auto;
+
+    box-shadow:
+        0 10px 15px -3px
+        rgba(0,0,0,0.1);
+
+    background-color:
+        #f1f5f9;
+}
+
+.profile-pic {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+}
+
+/* Tabla */
+table tbody tr {
+
+    transition:
+        all 0.2s ease;
+}
+
+table tbody tr:hover {
+
+    background:
+        #ffffff;
+}
+
+/* Botones */
+.btn-hover {
+
+    transition:
+        all 0.3s ease;
+}
+
+.btn-hover:hover {
+
+    transform:
+        translateY(-2px);
+}

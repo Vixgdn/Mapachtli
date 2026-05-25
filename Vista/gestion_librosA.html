@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Gestión de Libros
+    </title>
+
+    <!-- ===================================================== -->
+    <!-- TAILWIND -->
+    <!-- ===================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ===================================================== -->
+    <!-- FUENTE -->
+    <!-- ===================================================== -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat] flex flex-col">
+
+    <!-- ===================================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================================== -->
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-24">
+
+                <!-- LEFT -->
+                <div class="flex items-center gap-5">
+
+                    <!-- BOTON -->
+                    <a href="menu.html"
+                       class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shadow-xl hover:scale-105 transition-all duration-300">
+
+                        ←
+
+                    </a>
+
+                    <!-- LOGO -->
+                    <div class="flex items-center gap-4">
+
+                        <img src="../Assets/img/logo.jpeg"
+                             alt="Logo"
+                             class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl">
+
+                        <div>
+
+                            <h1 class="text-4xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent">
+
+                                MAPACHTLI
+
+                            </h1>
+
+                            <p class="text-slate-500 font-semibold">
+
+                                Sistema Biblioteca Inteligente
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <button onclick="toggleVoiceCommand()"
+                        class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                    🎤 Voz IA
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="flex-grow pt-40 pb-10 px-6 max-w-7xl mx-auto w-full">
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <div class="text-center mb-14">
+
+            <div class="w-40 h-40 rounded-full bg-gradient-to-r from-fuchsia-600 to-indigo-700 flex items-center justify-center text-white text-7xl mx-auto shadow-2xl mb-8">
+
+                📚
+
+            </div>
+
+            <h1 class="text-6xl font-extrabold text-slate-800 mb-4">
+
+                Gestión de Libros
+
+            </h1>
+
+            <p class="text-slate-500 text-2xl">
+
+                Administra libros, stock y detalles
+
+            </p>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- PANEL -->
+        <!-- ================================================= -->
+
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/40">
+
+            <!-- ================================================= -->
+            <!-- SEARCH -->
+            <!-- ================================================= -->
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-5 mb-8">
+
+                <!-- INPUT -->
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Buscar libro..."
+                       class="w-full md:w-[400px] border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                <!-- BOTON -->
+                <button onclick="window.location.href='agregar_libroA.html'"
+                        class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-8 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                    ➕ Nuevo Libro
+
+                </button>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- TABLA -->
+            <!-- ================================================= -->
+
+            <div class="overflow-x-auto rounded-3xl border border-gray-200 shadow-lg">
+
+                <table class="w-full border-collapse overflow-hidden">
+
+                    <!-- HEAD -->
+                    <thead>
+
+                        <tr class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white">
+
+                            <th class="p-5 text-left">
+
+                                Portada
+
+                            </th>
+
+                            <th class="p-5 text-left">
+
+                                Título
+
+                            </th>
+
+                            <th class="p-5 text-left">
+
+                                Autor
+
+                            </th>
+
+                            <th class="p-5 text-left">
+
+                                Detalles
+
+                            </th>
+
+                            <th class="p-5 text-left">
+
+                                Stock
+
+                            </th>
+
+                            <th class="p-5 text-center">
+
+                                Acción
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <!-- ================================================= -->
+                    <!-- BODY -->
+                    <!-- ================================================= -->
+
+                    <tbody id="booksTableBody"
+                           class="bg-white">
+
+                        <!-- LOS LIBROS SE CARGAN CON JS -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-gray-200 bg-white/50 mt-auto">
+
+        © 2026 Biblioteca Virtual MAPACHTLI
+
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- MODAL EDITAR -->
+    <!-- ===================================================== -->
+
+    <div id="editModal"
+         class="fixed inset-0 z-50 hidden">
+
+        <!-- BACKDROP -->
+        <div id="modalBackdrop"
+             class="absolute inset-0 bg-black/50 backdrop-blur-sm">
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="absolute inset-0 flex items-center justify-center p-5">
+
+            <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden">
+
+                <!-- HEADER -->
+                <div class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white p-6 flex justify-between items-center">
+
+                    <h2 class="text-4xl font-extrabold">
+
+                        ✏️ Editar Libro
+
+                    </h2>
+
+                    <button onclick="cerrarModal()"
+                            class="text-5xl hover:scale-110 transition">
+
+                        ×
+
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="p-8">
+
+                    <form id="editForm"
+                          class="space-y-6">
+
+                        <!-- ID -->
+                        <input type="hidden"
+                               id="edit_book_id"
+                               name="edit_book_id">
+
+                        <!-- GRID -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                            <!-- TITULO -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    📖 Título
+
+                                </label>
+
+                                <input type="text"
+                                       id="edit_title"
+                                       name="title"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                            <!-- AUTOR -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    👨‍💻 Autor
+
+                                </label>
+
+                                <input type="text"
+                                       id="edit_author"
+                                       name="author"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                            <!-- EDITORIAL -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    🏢 Editorial
+
+                                </label>
+
+                                <input type="text"
+                                       id="edit_edit"
+                                       name="edit"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                            <!-- ISBN -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    🔢 ISBN
+
+                                </label>
+
+                                <input type="text"
+                                       id="edit_isbn"
+                                       name="isbn"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                            <!-- CODIGO -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    🏷️ Código
+
+                                </label>
+
+                                <input type="text"
+                                       id="edit_codigo"
+                                       name="codigo"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                            <!-- STOCK -->
+                            <div>
+
+                                <label class="block mb-2 font-bold text-slate-700">
+
+                                    📦 Ejemplares
+
+                                </label>
+
+                                <input type="number"
+                                       id="edit_nums"
+                                       name="nums"
+                                       min="0"
+                                       required
+                                       class="w-full border-2 border-gray-200 rounded-2xl px-5 py-4 outline-none focus:ring-4 focus:ring-purple-300">
+
+                            </div>
+
+                        </div>
+
+                        <!-- BOTON -->
+                        <div class="pt-5">
+
+                            <button type="submit"
+                                    class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                                💾 Guardar Cambios
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script src="../Assets/js/gestion_libros.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>
+        Mapachtli Biblioteca
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/catalogo.css">
+
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAV -->
+    <nav class="glass-nav fixed w-full z-50 top-0">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- IZQUIERDA -->
+                <div class="flex items-center gap-8">
+
+                    <!-- LOGO -->
+                    <a href="catalogo.php"
+                       class="flex items-center gap-3 hover:opacity-80 transition">
+
+                        <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md">
+
+                            📚
+
+                        </div>
+
+                        <span class="text-xl font-bold tracking-wider text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+                    </a>
+
+                    <!-- MENU -->
+                    <div class="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-600">
+
+                        <a href="usuario_menu.php"
+                           class="text-blue-700 flex items-center gap-2 px-3 py-2 rounded-md bg-blue-50 hover:bg-blue-100 transition">
+
+                            Catálogo
+
+                        </a>
+
+                        <a href="reporte.php"
+                           class="hover:text-blue-600 transition">
+
+                            Mis Préstamos
+
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DERECHA -->
+                <div class="flex items-center gap-4">
+
+                    <!-- NOTIFICACIONES -->
+                    <a href="notificaciones.php"
+                       class="relative p-2 text-slate-500 hover:text-blue-600 transition">
+
+                        🔔
+
+                        <span class="absolute top-1 right-1 h-2.5 w-2.5 bg-red-500 rounded-full border-2 border-white">
+
+                        </span>
+                    </a>
+
+                    <!-- PERFIL -->
+                    <a href="mis_datos.php"
+                       class="flex items-center gap-2 text-slate-700 hover:opacity-80 transition">
+
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shadow-sm border border-blue-200">
+
+                            U
+
+                        </div>
+
+                        <span class="hidden sm:block text-sm font-semibold">
+
+                            Usuario
+
+                        </span>
+                    </a>
+
+                    <!-- LOGOUT -->
+                    <a href="logout.php"
+                       class="ml-2 bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-red-200">
+
+                        Salir
+
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="flex-grow pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+
+        <!-- BUSCADOR -->
+        <div class="mb-10">
+
+            <div class="relative max-w-2xl mx-auto">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Buscar libro..."
+                       class="w-full bg-white text-slate-800 rounded-full py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-md border border-slate-200 text-sm font-medium search-input">
+
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+
+                    🔍
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ALERTA -->
+        <div class="hidden max-w-4xl mx-auto mb-6 p-4 rounded-lg text-center font-semibold alert-success">
+
+            Reserva exitosa
+
+        </div>
+
+        <!-- CARRUSEL -->
+        <section class="mb-12">
+
+            <div class="flex items-center gap-2 mb-4">
+
+                <h2 class="text-2xl font-bold text-slate-800">
+
+                    Nuevos Ingresos
+
+                </h2>
+
+                <div class="h-1 flex-grow bg-slate-200 rounded ml-4">
+
+                </div>
+            </div>
+
+            <!-- CONTENEDOR -->
+            <div class="flex overflow-x-auto pb-6 hide-scroll-bar snap-x snap-mandatory gap-6">
+
+                <!-- CARD -->
+                <div class="carousel-card snap-start flex-shrink-0 w-48 relative group cursor-pointer">
+
+                    <!-- PORTADA -->
+                    <div class="h-64 w-full rounded-t-xl overflow-hidden shadow-md relative bg-gray-100 border border-slate-200 border-b-0">
+
+                        <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-blue-500">
+
+                            <span class="text-white font-bold text-lg">
+
+                                Libro Demo
+
+                            </span>
+                        </div>
+
+                        <!-- BADGE -->
+                        <div class="absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow z-20">
+
+                            NUEVO
+
+                        </div>
+                    </div>
+
+                    <!-- FOOTER -->
+                    <div class="bg-white p-3 rounded-b-xl shadow-lg border border-slate-200">
+
+                        <h3 class="text-slate-800 font-bold text-sm truncate">
+
+                            Libro Demo
+
+                        </h3>
+
+                        <div class="flex justify-between items-center mt-2">
+
+                            <span class="text-xs text-slate-500 font-medium">
+
+                                Disp: 5
+
+                            </span>
+
+                            <!-- BOTON -->
+                            <button class="w-8 h-8 rounded-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white transition shadow-md">
+
+                                +
+
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GRID -->
+        <section>
+
+            <div class="flex items-center gap-2 mb-6">
+
+                <h2 class="text-2xl font-bold text-slate-800">
+
+                    Catálogo Completo
+
+                </h2>
+
+                <div class="h-1 flex-grow bg-slate-200 rounded ml-4">
+
+                </div>
+            </div>
+
+            <!-- GRID -->
+            <div id="bookGrid"
+                 class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+
+                <!-- CARD -->
+                <div class="book-card bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col group">
+
+                    <!-- IMG -->
+                    <div class="h-48 w-full relative bg-gray-50 overflow-hidden border-b border-slate-100">
+
+                        <div class="absolute inset-0 flex items-center justify-center p-4 text-center bg-indigo-500">
+
+                            <span class="text-white font-bold text-sm">
+
+                                Libro Demo
+
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CONTENIDO -->
+                    <div class="p-4 flex flex-col flex-grow">
+
+                        <!-- TITULO -->
+                        <h3 class="book-title text-slate-800 font-bold text-md mb-1 line-clamp-2 leading-tight">
+
+                            Libro Demo
+
+                        </h3>
+
+                        <!-- AUTOR -->
+                        <p class="text-slate-500 text-xs mb-3 font-medium">
+
+                            Autor Demo
+
+                        </p>
+
+                        <!-- FOOTER -->
+                        <div class="mt-auto">
+
+                            <div class="flex justify-between text-xs text-slate-400 mb-3 border-t border-slate-100 pt-2">
+
+                                <span>
+
+                                    Editorial
+
+                                </span>
+
+                                <span class="font-bold text-green-600">
+
+                                    5 Disp.
+
+                                </span>
+                            </div>
+
+                            <!-- FORM -->
+                            <form method="POST">
+
+                                <button type="submit"
+                                        class="btn-hover w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wide bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
+
+                                    Reservar
+
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- EMPTY -->
+            <div id="noResults"
+                 class="hidden text-center py-10 text-slate-400">
+
+                <p class="text-lg">
+
+                    No se encontraron libros.
+
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-slate-200 bg-white">
+
+        Mapachtli
+
+    </footer>
+
+    <!-- JS -->
+    <script src="../Assets/js/catalogo.js"></script>
+
+</body>
+</html>

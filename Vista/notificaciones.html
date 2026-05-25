@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Notificaciones
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-r from-purple-100 via-indigo-100 to-pink-100 min-h-screen font-[Montserrat]">
+
+    <!-- ===================================================== -->
+    <!-- AUDIO -->
+    <!-- ===================================================== -->
+
+    <audio id="notificacionAudio">
+
+        <source src="../Assets/audio/notificacion.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <!-- ===================================================== -->
+    <!-- NAV -->
+    <!-- ===================================================== -->
+
+    <nav class="bg-white/80 backdrop-blur-lg shadow-xl sticky top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <!-- LOGO -->
+            <div class="flex items-center gap-4">
+
+                <img src="../Assets/img/logo.jpeg"
+                     class="w-16 h-16 rounded-2xl shadow-xl">
+
+                <div>
+
+                    <h1 class="text-3xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-indigo-700 bg-clip-text text-transparent">
+
+                        MAPACHTLI
+
+                    </h1>
+
+                    <p class="text-gray-500">
+
+                        Sistema Inteligente
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- MENU -->
+            <div class="flex items-center gap-5">
+
+                <a href="menu_usuario.html"
+                   class="text-purple-700 font-bold hover:text-fuchsia-600 transition">
+
+                    Catálogo
+
+                </a>
+
+                <a href="mis_reservas_usuario.html"
+                   class="text-purple-700 font-bold hover:text-fuchsia-600 transition">
+
+                    Mis Reservas
+
+                </a>
+
+                <a href="../Controlador/cerrar_sesion.php"
+                   class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white px-5 py-3 rounded-2xl font-bold shadow-xl">
+
+                    Cerrar sesión
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+
+    <main class="max-w-5xl mx-auto px-6 py-14">
+
+        <!-- TITULO -->
+        <div class="text-center mb-14">
+
+            <h2 class="text-6xl font-extrabold text-white drop-shadow-xl mb-5">
+
+                🔔 Notificaciones
+
+            </h2>
+
+            <p class="text-xl text-gray-700">
+
+                Avisos importantes sobre tus préstamos
+
+            </p>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- CONTENEDOR -->
+        <!-- ================================================= -->
+
+        <div id="contenedorNotificaciones"
+             class="space-y-6">
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- VACIO -->
+        <!-- ================================================= -->
+
+        <div id="sinNotificaciones"
+             class="hidden text-center bg-white/70 backdrop-blur-lg rounded-3xl p-16 shadow-2xl">
+
+            <div class="text-8xl mb-6">
+
+                ✅
+
+            </div>
+
+            <h3 class="text-4xl font-extrabold text-gray-700 mb-4">
+
+                ¡Todo al día!
+
+            </h3>
+
+            <p class="text-gray-500 text-xl">
+
+                No tienes notificaciones pendientes.
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- JS -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        // =====================================================
+        // CARGAR NOTIFICACIONES
+        // =====================================================
+
+        async function cargarNotificaciones() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "../Controlador/notificaciones_controller.php"
+                    );
+
+                const data =
+                    await response.json();
+
+                console.log(data);
+
+                // =================================================
+                // VALIDAR
+                // =================================================
+
+                if (!data.success) {
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+                // =================================================
+                // CONTENEDOR
+                // =================================================
+
+                const contenedor =
+                    document.getElementById(
+                        "contenedorNotificaciones"
+                    );
+
+                const vacio =
+                    document.getElementById(
+                        "sinNotificaciones"
+                    );
+
+                contenedor.innerHTML = "";
+
+                let hayNotificaciones = false;
+
+                // =================================================
+                // RECORRER
+                // =================================================
+
+                data.prestamos.forEach(prestamo => {
+
+                    const hoy =
+                        new Date();
+
+                    const devolucion =
+                        new Date(
+                            prestamo.fecha_devolucion
+                        );
+
+                    const diferencia =
+                        Math.ceil(
+
+                            (devolucion - hoy)
+
+                            /
+
+                            (1000 * 60 * 60 * 24)
+
+                        );
+
+                    let card = '';
+
+                    // =============================================
+                    // ATRASADO
+                    // =============================================
+
+                    if (
+
+                        diferencia < 0
+
+                    ) {
+
+                        hayNotificaciones = true;
+
+                        card = `
+
+                            <article class="bg-red-100 border-l-8 border-red-500 rounded-3xl p-6 shadow-2xl">
+
+                                <div class="flex items-start gap-5">
+
+                                    <div class="text-5xl">
+
+                                        🔥
+
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="text-2xl font-extrabold text-red-700 mb-2">
+
+                                            Libro atrasado
+
+                                        </h3>
+
+                                        <p class="text-lg text-gray-700">
+
+                                            El libro
+                                            <b>${prestamo.title}</b>
+                                            ya venció.
+
+                                        </p>
+
+                                        <p class="mt-3 text-red-700 font-bold">
+
+                                            Fecha límite:
+                                            ${prestamo.fecha_devolucion}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        `;
+                    }
+
+                    // =============================================
+                    // FALTAN POCOS DIAS
+                    // =============================================
+
+                    else if (
+
+                        diferencia <= 3
+
+                    ) {
+
+                        hayNotificaciones = true;
+
+                        card = `
+
+                            <article class="bg-yellow-100 border-l-8 border-yellow-500 rounded-3xl p-6 shadow-2xl">
+
+                                <div class="flex items-start gap-5">
+
+                                    <div class="text-5xl">
+
+                                        ⚠️
+
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="text-2xl font-extrabold text-yellow-700 mb-2">
+
+                                            Devolución próxima
+
+                                        </h3>
+
+                                        <p class="text-lg text-gray-700">
+
+                                            El libro
+                                            <b>${prestamo.title}</b>
+                                            debe devolverse pronto.
+
+                                        </p>
+
+                                        <p class="mt-3 text-yellow-700 font-bold">
+
+                                            Faltan
+                                            ${diferencia}
+                                            días.
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        `;
+                    }
+
+                    // =============================================
+                    // PRESTAMO ACEPTADO
+                    // =============================================
+
+                    else if (
+
+                        prestamo.estado === 'prestado'
+
+                    ) {
+
+                        hayNotificaciones = true;
+
+                        card = `
+
+                            <article class="bg-blue-100 border-l-8 border-blue-500 rounded-3xl p-6 shadow-2xl">
+
+                                <div class="flex items-start gap-5">
+
+                                    <div class="text-5xl">
+
+                                        📘
+
+                                    </div>
+
+                                    <div>
+
+                                        <h3 class="text-2xl font-extrabold text-blue-700 mb-2">
+
+                                            Préstamo aprobado
+
+                                        </h3>
+
+                                        <p class="text-lg text-gray-700">
+
+                                            Tu préstamo del libro
+                                            <b>${prestamo.title}</b>
+                                            fue aprobado.
+
+                                        </p>
+
+                                        <p class="mt-3 text-blue-700 font-bold">
+
+                                            Fecha devolución:
+                                            ${prestamo.fecha_devolucion}
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        `;
+                    }
+
+                    // =============================================
+                    // AGREGAR
+                    // =============================================
+
+                    if (card !== '') {
+
+                        contenedor.innerHTML += card;
+                    }
+                });
+
+                // =================================================
+                // SONIDO
+                // =================================================
+
+                if (hayNotificaciones) {
+
+                    document
+                        .getElementById(
+                            "notificacionAudio"
+                        )
+                        .play();
+                }
+
+                // =================================================
+                // VACIO
+                // =================================================
+
+                if (!hayNotificaciones) {
+
+                    vacio.classList.remove(
+                        "hidden"
+                    );
+                }
+
+            } catch(error) {
+
+                console.log(error);
+            }
+        }
+
+        // =====================================================
+        // INICIAR
+        // =====================================================
+
+        window.onload = () => {
+
+            cargarNotificaciones();
+        };
+
+    </script>
+
+</body>
+
+</html>

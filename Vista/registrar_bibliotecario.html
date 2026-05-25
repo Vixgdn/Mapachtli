@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Registrar Bibliotecario
+    </title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat]">
+
+    <!-- NAVBAR -->
+    <nav class="w-full bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/30 fixed top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg">
+
+                        📚
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-wide">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Panel Administrativo
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex items-center gap-4">
+
+                    <button onclick="window.location.href='admin.html'"
+                            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-5 py-2 rounded-xl font-semibold transition">
+
+                        ← Panel
+
+                    </button>
+
+                    <button onclick="window.location.href='../Controlador/logout.php'"
+                            class="bg-red-100 hover:bg-red-200 text-red-700 px-5 py-2 rounded-xl font-semibold transition">
+
+                        Cerrar Sesión
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="pt-36 pb-16 px-4 flex justify-center">
+
+        <!-- FORMULARIO -->
+        <div class="w-full max-w-xl">
+
+            <div class="bg-white/70 backdrop-blur-xl shadow-2xl rounded-3xl p-10 border border-white/30">
+
+                <!-- ICONO -->
+                <div class="text-center mb-8">
+
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-white text-4xl shadow-xl mb-5">
+
+                        👨‍🏫
+
+                    </div>
+
+                    <h2 class="text-4xl font-extrabold text-slate-800">
+
+                        Registrar Bibliotecario
+
+                    </h2>
+
+                    <p class="text-slate-500 mt-3 text-sm">
+
+                        Agrega nuevos responsables al sistema de biblioteca
+
+                    </p>
+
+                </div>
+
+                <!-- MENSAJE EXITO -->
+                <div id="successMessage"
+                     class="hidden bg-green-100 border border-green-300 text-green-700 p-4 rounded-2xl mb-5 text-center font-semibold shadow-sm">
+
+                    ✅ Bibliotecario registrado correctamente
+
+                </div>
+
+                <!-- ERROR -->
+                <div id="errorMessage"
+                     class="hidden bg-red-100 border border-red-300 text-red-700 p-4 rounded-2xl mb-5 text-center font-semibold shadow-sm">
+
+                </div>
+
+                <!-- FORM -->
+                <form action="../Controlador/RegisterBibliotecarioController.php"
+                      method="POST"
+                      id="formRegistro"
+                      class="space-y-6">
+
+                    <!-- NOMBRE -->
+                    <div>
+
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                            Nombre Completo
+
+                        </label>
+
+                        <input type="text"
+                               name="nombre_completo"
+                               placeholder="Ej. Juan Pérez"
+                               class="w-full bg-white border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition"
+                               required>
+
+                    </div>
+
+                    <!-- USUARIO -->
+                    <div>
+
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                            Usuario
+
+                        </label>
+
+                        <input type="text"
+                               name="usuario"
+                               placeholder="Usuario bibliotecario"
+                               class="w-full bg-white border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition"
+                               required>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div>
+
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                            Contraseña
+
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               placeholder="********"
+                               class="w-full bg-white border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition"
+                               required>
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div>
+
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                            Correo Electrónico
+
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               placeholder="correo@mapachtli.com"
+                               class="w-full bg-white border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition"
+                               required>
+
+                    </div>
+
+                    <!-- TELEFONO -->
+                    <div>
+
+                        <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                            Teléfono
+
+                        </label>
+
+                        <input type="text"
+                               name="telefono"
+                               placeholder="5512345678"
+                               class="w-full bg-white border border-slate-200 rounded-2xl px-5 py-4 focus:ring-4 focus:ring-blue-200 outline-none transition"
+                               required>
+
+                    </div>
+
+                    <!-- ROL -->
+                    <input type="hidden"
+                           name="rol"
+                           value="bibliotecario">
+
+                    <!-- BOTON -->
+                    <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-[1.02] transition-all text-white py-4 rounded-2xl font-bold text-lg shadow-xl">
+
+                        Registrar Bibliotecario
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JS -->
+    <script>
+
+        // ------------------------------------------------
+        // PARAMETROS URL
+        // ------------------------------------------------
+        const parametros =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const success =
+            parametros.get('success');
+
+        const error =
+            parametros.get('error');
+
+        // ------------------------------------------------
+        // EXITO
+        // ------------------------------------------------
+        if (success) {
+
+            document
+            .getElementById(
+                'successMessage'
+            )
+            .classList
+            .remove(
+                'hidden'
+            );
+        }
+
+        // ------------------------------------------------
+        // ERROR
+        // ------------------------------------------------
+        if (error) {
+
+            const errorBox =
+                document.getElementById(
+                    'errorMessage'
+                );
+
+            errorBox.classList.remove(
+                'hidden'
+            );
+
+            errorBox.innerHTML =
+                decodeURIComponent(error);
+        }
+
+    </script>
+
+</body>
+
+</html>

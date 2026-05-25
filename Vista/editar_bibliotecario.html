@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Gestionar Bibliotecarios
+    </title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FUENTE -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat]">
+
+    <!-- NAVBAR -->
+    <nav class="w-full bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/30 fixed top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <div class="flex items-center gap-4">
+
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg">
+
+                        📚
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-2xl font-extrabold text-slate-800 tracking-wide">
+
+                            MAPACHTLI
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Gestión Bibliotecarios
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTONES -->
+                <div class="flex items-center gap-4">
+
+                    <button onclick="window.location.href='admin.html'"
+                            class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-5 py-2 rounded-xl font-semibold transition">
+
+                        ← Panel
+
+                    </button>
+
+                    <button onclick="window.location.href='../Controlador/logout.php'"
+                            class="bg-red-100 hover:bg-red-200 text-red-700 px-5 py-2 rounded-xl font-semibold transition">
+
+                        Salir
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="pt-32 pb-12 px-4">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- TITULO -->
+            <div class="mb-8 text-center">
+
+                <h2 class="text-4xl font-extrabold text-slate-800">
+
+                    Editar Bibliotecarios
+
+                </h2>
+
+                <p class="text-slate-500 mt-2">
+
+                    Modifica o elimina bibliotecarios registrados
+
+                </p>
+
+            </div>
+
+            <!-- MENSAJE -->
+            <div id="mensaje"
+                 class="hidden mb-6 p-4 rounded-2xl text-center font-semibold">
+
+            </div>
+
+            <!-- TABLA -->
+            <div class="bg-white/70 backdrop-blur-xl shadow-2xl rounded-3xl border border-white/30 overflow-hidden">
+
+                <div class="overflow-x-auto">
+
+                    <table class="min-w-full">
+
+                        <!-- HEAD -->
+                        <thead class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+
+                            <tr>
+
+                                <th class="py-4 px-6 text-left">
+
+                                    ID
+
+                                </th>
+
+                                <th class="py-4 px-6 text-left">
+
+                                    Nombre
+
+                                </th>
+
+                                <th class="py-4 px-6 text-left">
+
+                                    Usuario
+
+                                </th>
+
+                                <th class="py-4 px-6 text-left">
+
+                                    Correo
+
+                                </th>
+
+                                <th class="py-4 px-6 text-left">
+
+                                    Teléfono
+
+                                </th>
+
+                                <th class="py-4 px-6 text-center">
+
+                                    Acciones
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <!-- BODY -->
+                        <tbody id="tablaBibliotecarios"
+                               class="bg-white text-slate-700">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div id="modalEditar"
+         class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+
+        <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl relative">
+
+            <!-- CERRAR -->
+            <button onclick="cerrarModal()"
+                    class="absolute top-4 right-4 text-slate-400 hover:text-red-500 text-2xl">
+
+                ✕
+
+            </button>
+
+            <!-- TITULO -->
+            <h2 class="text-3xl font-bold text-slate-800 mb-6 text-center">
+
+                Editar Bibliotecario
+
+            </h2>
+
+            <!-- FORM -->
+            <form id="formEditar"
+                  class="space-y-5">
+
+                <!-- ID -->
+                <input type="hidden"
+                       id="edit_id">
+
+                <!-- NOMBRE -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Nombre Completo
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_nombre"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-blue-200 outline-none">
+
+                </div>
+
+                <!-- USUARIO -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Usuario
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_usuario"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-blue-200 outline-none">
+
+                </div>
+
+                <!-- EMAIL -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Correo
+
+                    </label>
+
+                    <input type="email"
+                           id="edit_email"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-blue-200 outline-none">
+
+                </div>
+
+                <!-- TELEFONO -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-600 mb-2">
+
+                        Teléfono
+
+                    </label>
+
+                    <input type="text"
+                           id="edit_telefono"
+                           class="w-full border border-slate-200 rounded-2xl px-5 py-3 focus:ring-4 focus:ring-blue-200 outline-none">
+
+                </div>
+
+                <!-- BOTON -->
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:scale-[1.02] transition-all">
+
+                    Guardar Cambios
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script>
+
+        // ------------------------------------------------
+        // TABLA
+        // ------------------------------------------------
+        function cargarBibliotecarios() {
+
+            fetch('../Controlador/ObtenerBibliotecariosController.php')
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                const tabla =
+                    document.getElementById(
+                        'tablaBibliotecarios'
+                    );
+
+                tabla.innerHTML = '';
+
+                data.forEach(usuario => {
+
+                    tabla.innerHTML += `
+
+                        <tr class="border-b hover:bg-blue-50 transition">
+
+                            <td class="py-4 px-6">
+
+                                ${usuario.id}
+
+                            </td>
+
+                            <td class="py-4 px-6">
+
+                                ${usuario.nombre_completo}
+
+                            </td>
+
+                            <td class="py-4 px-6">
+
+                                ${usuario.usuario}
+
+                            </td>
+
+                            <td class="py-4 px-6">
+
+                                ${usuario.email}
+
+                            </td>
+
+                            <td class="py-4 px-6">
+
+                                ${usuario.telefono}
+
+                            </td>
+
+                            <td class="py-4 px-6 flex gap-3 justify-center">
+
+                                <!-- EDITAR -->
+                                <button
+                                    onclick="abrirModal(
+                                        '${usuario.id}',
+                                        '${usuario.nombre_completo}',
+                                        '${usuario.usuario}',
+                                        '${usuario.email}',
+                                        '${usuario.telefono}'
+                                    )"
+                                    class="bg-yellow-100 hover:bg-yellow-200 text-yellow-700 px-4 py-2 rounded-xl font-semibold">
+
+                                    ✏️ Editar
+
+                                </button>
+
+                                <!-- ELIMINAR -->
+                                <button
+                                    onclick="eliminarBibliotecario('${usuario.id}')"
+                                    class="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-xl font-semibold">
+
+                                    🗑 Eliminar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+                });
+
+            });
+
+        }
+
+        // ------------------------------------------------
+        // MODAL
+        // ------------------------------------------------
+        function abrirModal(id, nombre, usuario, email, telefono) {
+
+            document.getElementById(
+                'modalEditar'
+            ).classList.remove(
+                'hidden'
+            );
+
+            document.getElementById(
+                'edit_id'
+            ).value = id;
+
+            document.getElementById(
+                'edit_nombre'
+            ).value = nombre;
+
+            document.getElementById(
+                'edit_usuario'
+            ).value = usuario;
+
+            document.getElementById(
+                'edit_email'
+            ).value = email;
+
+            document.getElementById(
+                'edit_telefono'
+            ).value = telefono;
+        }
+
+        // ------------------------------------------------
+        // CERRAR
+        // ------------------------------------------------
+        function cerrarModal() {
+
+            document.getElementById(
+                'modalEditar'
+            ).classList.add(
+                'hidden'
+            );
+        }
+
+        // ------------------------------------------------
+        // EDITAR
+        // ------------------------------------------------
+        document
+        .getElementById('formEditar')
+        .addEventListener(
+            'submit',
+            function(e) {
+
+                e.preventDefault();
+
+                fetch('../Controlador/EditarBibliotecarioController.php', {
+
+                    method: 'POST',
+
+                    headers: {
+
+                        'Content-Type':
+                            'application/json'
+                    },
+
+                    body: JSON.stringify({
+
+                        id:
+                            document.getElementById('edit_id').value,
+
+                        nombre_completo:
+                            document.getElementById('edit_nombre').value,
+
+                        usuario:
+                            document.getElementById('edit_usuario').value,
+
+                        email:
+                            document.getElementById('edit_email').value,
+
+                        telefono:
+                            document.getElementById('edit_telefono').value
+
+                    })
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    mostrarMensaje(
+                        data.mensaje,
+                        'success'
+                    );
+
+                    cerrarModal();
+
+                    cargarBibliotecarios();
+
+                });
+
+            }
+        );
+
+        // ------------------------------------------------
+        // ELIMINAR
+        // ------------------------------------------------
+        function eliminarBibliotecario(id) {
+
+            if (
+
+                confirm(
+                    '¿Eliminar bibliotecario?'
+                )
+
+            ) {
+
+                fetch('../Controlador/EliminarBibliotecarioController.php', {
+
+                    method: 'POST',
+
+                    headers: {
+
+                        'Content-Type':
+                            'application/json'
+                    },
+
+                    body: JSON.stringify({
+
+                        id: id
+                    })
+
+                })
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    mostrarMensaje(
+                        data.mensaje,
+                        'delete'
+                    );
+
+                    cargarBibliotecarios();
+
+                });
+
+            }
+        }
+
+        // ------------------------------------------------
+        // MENSAJE
+        // ------------------------------------------------
+        function mostrarMensaje(texto, tipo) {
+
+            const mensaje =
+                document.getElementById(
+                    'mensaje'
+                );
+
+            mensaje.classList.remove(
+                'hidden'
+            );
+
+            mensaje.innerHTML = texto;
+
+            if (tipo === 'success') {
+
+                mensaje.className =
+                    'mb-6 p-4 rounded-2xl text-center font-semibold bg-green-100 text-green-700';
+
+            } else {
+
+                mensaje.className =
+                    'mb-6 p-4 rounded-2xl text-center font-semibold bg-red-100 text-red-700';
+            }
+
+            setTimeout(() => {
+
+                mensaje.classList.add(
+                    'hidden'
+                );
+
+            }, 3000);
+        }
+
+        // ------------------------------------------------
+        // INIT
+        // ------------------------------------------------
+        cargarBibliotecarios();
+
+    </script>
+
+</body>
+
+</html>

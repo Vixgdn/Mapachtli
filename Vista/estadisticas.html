@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        MAPACHTLI ERP PRO
+
+    </title>
+
+    <!-- ================================================= -->
+    <!-- TAILWIND -->
+    <!-- ================================================= -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ================================================= -->
+    <!-- CHART JS -->
+    <!-- ================================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- ================================================= -->
+    <!-- JSPDF -->
+    <!-- ================================================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- ================================================= -->
+    <!-- GOOGLE FONTS -->
+    <!-- ================================================= -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100 min-h-screen font-[Montserrat] overflow-x-hidden">
+
+    <!-- ================================================= -->
+    <!-- AUDIO -->
+    <!-- ================================================= -->
+
+    <audio id="notificationSound">
+
+        <source src="../Assets/audio/notificacion.mp3"
+                type="audio/mpeg">
+
+    </audio>
+
+    <!-- ================================================= -->
+    <!-- NAVBAR -->
+    <!-- ================================================= -->
+
+    <nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-xl border-b border-gray-200 shadow-lg z-50">
+
+        <div class="max-w-[1800px] mx-auto px-8">
+
+            <div class="flex items-center justify-between h-24">
+
+                <!-- LEFT -->
+                <div class="flex items-center gap-5">
+
+                    <div class="bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-cyan-500 p-5 rounded-3xl shadow-2xl text-white text-4xl">
+
+                     <img src="../Assets/img/mapachtli.png"
+                     class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl" >
+
+                    </div>
+
+                    <img src="../Assets/img/logo.jpeg"
+                         class="w-16 h-16 rounded-full object-cover border-4 border-white shadow-xl">
+
+                    <div>
+
+                        <h1 class="text-5xl font-extrabold bg-gradient-to-r from-fuchsia-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+
+                            MAPACHTLI ERP PRO
+
+                        </h1>
+
+                        <p class="text-slate-500 font-semibold text-lg">
+
+                            Centro Inteligente Empresarial
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+                <div class="flex items-center gap-6">
+
+                    <!-- PDF -->
+                    <button onclick="descargarPDF()"
+                            class="bg-gradient-to-r from-red-500 to-pink-600 text-white px-6 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+
+                        📄 Descargar PDF
+
+                    </button>
+
+                    <!-- EXCEL -->
+                    <button onclick="exportarTabla()"
+                            class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-4 rounded-2xl font-bold shadow-2xl hover:scale-105 transition-all duration-300">
+
+                        📊 Exportar Tabla
+
+                    </button>
+
+                    <!-- USER -->
+                    <div class="text-right">
+
+                        <h3 id="nombreAdmin"
+                            class="text-xl font-bold text-slate-700">
+
+                            👨‍💼 Administrador
+
+                        </h3>
+
+                        <p class="text-slate-500 text-sm">
+
+                            Sistema Inteligente
+
+                        </p>
+
+                    </div>
+
+                    <!-- LOGOUT -->
+                   <button onclick="window.location.href='admin.html'"
+        class="bg-gradient-to-r from-slate-700 to-slate-900 text-white px-6 py-4 rounded-2xl font-bold shadow-xl hover:scale-105 transition-all duration-300">
+
+                        🚪 Salir
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================================================= -->
+    <!-- MAIN -->
+    <!-- ================================================= -->
+
+    <main id="dashboardPDF"
+          class="pt-36 pb-16 px-8 max-w-[1800px] mx-auto">
+
+        <!-- ================================================= -->
+        <!-- HERO -->
+        <!-- ================================================= -->
+
+        <div class="relative overflow-hidden rounded-[40px] bg-gradient-to-r from-fuchsia-700 via-indigo-700 to-cyan-600 p-12 shadow-2xl mb-12">
+
+            <div class="absolute top-0 right-0 opacity-10 text-[300px]">
+
+                📚
+
+            </div>
+
+            <div class="relative z-10">
+
+                <h1 class="text-6xl font-extrabold text-white mb-5">
+
+                    Centro de Control Inteligente
+
+                </h1>
+
+                <p class="text-2xl text-white/90 max-w-4xl leading-relaxed">
+
+                    Monitoreo empresarial en tiempo real para gestión bibliotecaria,
+                    control de inventario, préstamos, devoluciones,
+                    análisis predictivo y reportes automáticos.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- DASHBOARD -->
+        <!-- ================================================= -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-8 mb-12">
+
+            <!-- CARD -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl border border-white/50">
+
+                <div class="flex justify-between items-center mb-5">
+
+                    <div class="bg-fuchsia-100 p-4 rounded-3xl text-4xl">
+
+                        📚
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Total
+
+                        </p>
+
+                        <h2 id="totalLibros"
+                            class="text-5xl font-extrabold text-fuchsia-600">
+
+                            0
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Libros Registrados
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex justify-between items-center mb-5">
+
+                    <div class="bg-indigo-100 p-4 rounded-3xl text-4xl">
+
+                        👥
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Usuarios
+
+                        </p>
+
+                        <h2 id="totalUsuarios"
+                            class="text-5xl font-extrabold text-indigo-600">
+
+                            0
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Usuarios Activos
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex justify-between items-center mb-5">
+
+                    <div class="bg-green-100 p-4 rounded-3xl text-4xl">
+
+                        📖
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Activos
+
+                        </p>
+
+                        <h2 id="totalPrestamos"
+                            class="text-5xl font-extrabold text-green-600">
+
+                            0
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Préstamos
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex justify-between items-center mb-5">
+
+                    <div class="bg-orange-100 p-4 rounded-3xl text-4xl">
+
+                        ⏰
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Pendientes
+
+                        </p>
+
+                        <h2 id="totalReservas"
+                            class="text-5xl font-extrabold text-orange-600">
+
+                            0
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Reservas
+
+                </h3>
+
+            </div>
+
+            <!-- CARD -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex justify-between items-center mb-5">
+
+                    <div class="bg-red-100 p-4 rounded-3xl text-4xl">
+
+                        ⚠️
+
+                    </div>
+
+                    <div class="text-right">
+
+                        <p class="text-slate-500 font-semibold">
+
+                            Sistema
+
+                        </p>
+
+                        <h2 class="text-3xl font-extrabold text-red-500">
+
+                            LIVE
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-700">
+
+                    Monitoreo IA
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- GRAFICAS -->
+        <!-- ================================================= -->
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-12">
+
+            <!-- GRAFICA 1 -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex items-center justify-between mb-8">
+
+                    <div>
+
+                        <h2 class="text-3xl font-extrabold text-slate-800">
+
+                            📈 Movimiento del Sistema
+
+                        </h2>
+
+                        <p class="text-slate-500 mt-2">
+
+                            Actividad general en tiempo real
+
+                        </p>
+
+                    </div>
+
+                    <button onclick="descargarGrafica('graficaMovimientos')"
+                            class="bg-indigo-100 text-indigo-700 px-5 py-3 rounded-2xl font-bold hover:scale-105 transition">
+
+                        ⬇️ PNG
+
+                    </button>
+
+                </div>
+
+                <div class="h-[450px]">
+
+                    <canvas id="graficaMovimientos">
+
+                    </canvas>
+
+                </div>
+
+            </div>
+
+            <!-- GRAFICA 2 -->
+            <div class="bg-white rounded-[35px] p-8 shadow-2xl">
+
+                <div class="flex items-center justify-between mb-8">
+
+                    <div>
+
+                        <h2 class="text-3xl font-extrabold text-slate-800">
+
+                            🔥 Top Libros
+
+                        </h2>
+
+                        <p class="text-slate-500 mt-2">
+
+                            Libros más solicitados
+
+                        </p>
+
+                    </div>
+
+                    <button onclick="descargarGrafica('graficaTopLibros')"
+                            class="bg-fuchsia-100 text-fuchsia-700 px-5 py-3 rounded-2xl font-bold hover:scale-105 transition">
+
+                        ⬇️ PNG
+
+                    </button>
+
+                </div>
+
+                <div class="h-[450px]">
+
+                    <canvas id="graficaTopLibros">
+
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- TABLA -->
+        <!-- ================================================= -->
+
+        <div class="bg-white rounded-[35px] shadow-2xl p-8 mb-12 overflow-hidden">
+
+            <div class="flex items-center justify-between mb-8">
+
+                <div>
+
+                    <h2 class="text-4xl font-extrabold text-slate-800">
+
+                        📋 Actividad del Sistema
+
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+
+                        Movimientos recientes registrados por MAPACHTLI IA
+
+                    </p>
+
+                </div>
+
+                <div class="flex gap-4">
+
+                    <button onclick="exportarTabla()"
+                            class="bg-green-500 text-white px-6 py-3 rounded-2xl font-bold shadow-xl">
+
+                        📊 Excel
+
+                    </button>
+
+                    <button onclick="descargarPDF()"
+                            class="bg-red-500 text-white px-6 py-3 rounded-2xl font-bold shadow-xl">
+
+                        📄 PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table id="tablaActividad"
+                       class="w-full border-collapse">
+
+                    <thead>
+
+                        <tr class="bg-gradient-to-r from-fuchsia-600 to-indigo-700 text-white">
+
+                            <th class="p-5 text-left text-lg">
+
+                                Usuario
+
+                            </th>
+
+                            <th class="p-5 text-left text-lg">
+
+                                Acción
+
+                            </th>
+
+                            <th class="p-5 text-left text-lg">
+
+                                Fecha
+
+                            </th>
+
+                            <th class="p-5 text-left text-lg">
+
+                                Estado
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="actividadTiempoReal"
+                           class="divide-y divide-gray-100">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ================================================= -->
+    <!-- TOAST -->
+    <!-- ================================================= -->
+
+    <div id="toastContainer"
+         class="fixed top-6 right-6 z-[9999] space-y-4">
+
+    </div>
+
+    <!-- ================================================= -->
+    <!-- JS -->
+    <!-- ================================================= -->
+
+    <script src="../Assets/js/mapachtli_erp.js"></script>
+
+</body>
+
+</html>

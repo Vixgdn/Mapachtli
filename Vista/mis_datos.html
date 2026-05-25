@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Mi Perfil - Mapachtli
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/mis_datos.css">
+
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- IZQUIERDA -->
+                <div class="flex items-center gap-8">
+
+                    <!-- LOGO -->
+                    <a href="menu_usuario.html"
+                       class="flex items-center gap-3 hover:opacity-80 transition">
+
+                        <div class="bg-blue-600 p-2 rounded-lg text-white shadow-md">
+
+                            📚
+
+                        </div>
+
+                        <span class="text-xl font-bold tracking-wider text-slate-800">
+
+                            MAPACHTLI
+
+                        </span>
+
+                    </a>
+
+                    <!-- MENU -->
+                    <div class="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-600">
+
+                        <a href="menu_usuario.html"
+                           class="hover:text-blue-600 transition">
+
+                            Catálogo
+
+                        </a>
+
+                        <a href="mis_reservas_usuario.html"
+                           class="hover:text-blue-600 transition">
+
+                            Mis Préstamos
+
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- DERECHA -->
+                <div class="flex items-center gap-4">
+
+                    <!-- NOTIFICACIONES -->
+                    <a href="notificaciones.html"
+                       class="relative p-2 text-slate-500 hover:text-blue-600 transition">
+
+                        🔔
+
+                    </a>
+
+                    <!-- PERFIL -->
+                    <a href="mis_datos.html"
+                       class="flex items-center gap-2 text-slate-700 hover:opacity-80 transition">
+
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shadow-sm border border-blue-200">
+
+                            U
+
+                        </div>
+
+                        <!-- NOMBRE NAVBAR -->
+                        <span id="nombreNavbar"
+                              class="hidden sm:block text-sm font-semibold capitalize">
+
+                            Cargando...
+
+                        </span>
+
+                    </a>
+
+                    <!-- LOGOUT -->
+                    <a href="../Controlador/cerrar_sesion.php"
+                       class="ml-2 bg-red-50 hover:bg-red-100 text-red-600 px-3 py-1.5 rounded-lg text-xs font-semibold transition border border-red-200">
+
+                        Salir
+
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="flex-grow pt-24 pb-10 px-4 sm:px-6 lg:px-8 max-w-2xl mx-auto w-full">
+
+        <!-- PANEL -->
+        <div class="glass-panel rounded-2xl shadow-xl overflow-hidden relative">
+
+            <!-- HEADER -->
+            <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-32 w-full absolute top-0 left-0 z-0 opacity-90">
+
+            </div>
+
+            <div class="p-8 relative z-10 pt-16">
+
+                <!-- FOTO -->
+                <div class="profile-pic-container mb-6 relative z-20">
+
+                    <img src="../Assets/img/default-user.png"
+                         alt="Perfil"
+                         class="profile-pic"
+                         id="fotoPerfil">
+
+                </div>
+
+                <!-- INFO -->
+                <div class="text-center mb-10">
+
+                    <!-- NOMBRE -->
+                    <h2 id="nombreUsuario"
+                        class="text-3xl font-bold text-slate-800">
+
+                        Cargando...
+
+                    </h2>
+
+                    <!-- ROL -->
+                    <p id="rolUsuario"
+                       class="text-blue-600 text-sm font-medium mt-1">
+
+                        Cargando...
+
+                    </p>
+
+                </div>
+
+                <!-- TABLA -->
+                <div class="bg-slate-50 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+
+                    <table class="w-full text-left border-collapse">
+
+                        <tbody>
+
+                            <!-- NOMBRE -->
+                            <tr class="border-b border-slate-200 hover:bg-white transition">
+
+                                <td class="p-4 w-1/3 text-slate-500 font-semibold text-sm uppercase tracking-wide">
+
+                                    Nombre Completo
+
+                                </td>
+
+                                <td id="datoNombre"
+                                    class="p-4 text-slate-800 font-medium">
+
+                                    Cargando...
+
+                                </td>
+
+                            </tr>
+
+                            <!-- EMAIL -->
+                            <tr class="border-b border-slate-200 hover:bg-white transition">
+
+                                <td class="p-4 w-1/3 text-slate-500 font-semibold text-sm uppercase tracking-wide">
+
+                                    Correo Electrónico
+
+                                </td>
+
+                                <td id="datoEmail"
+                                    class="p-4 text-slate-800 font-medium">
+
+                                    Cargando...
+
+                                </td>
+
+                            </tr>
+
+                            <!-- TELEFONO -->
+                            <tr class="hover:bg-white transition">
+
+                                <td class="p-4 w-1/3 text-slate-500 font-semibold text-sm uppercase tracking-wide">
+
+                                    Teléfono
+
+                                </td>
+
+                                <td id="datoTelefono"
+                                    class="p-4 text-slate-800 font-medium">
+
+                                    Cargando...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- INFO -->
+                <div class="mt-8 text-center">
+
+                    <p class="text-xs text-slate-400 italic">
+
+                        Información solo lectura.
+
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VOLVER -->
+        <div class="text-center mt-8">
+
+            <a href="menu_usuario.html"
+               class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 transition font-semibold text-sm">
+
+                ← Volver al Catálogo
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-6 text-slate-400 text-sm border-t border-slate-200 bg-white">
+
+        Biblioteca Virtual Mapachtli
+
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+
+        // ------------------------------------------------
+        // OBTENER DATOS DEL CONTROLADOR
+        // ------------------------------------------------
+        fetch('../Controlador/MisDatosController.php')
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            console.log(data);
+
+            // Error
+            if (data.error) {
+
+                console.log(data.error);
+
+                return;
+            }
+
+            // NAVBAR
+            document.getElementById(
+                'nombreNavbar'
+            ).innerText =
+                data.usuario;
+
+            // PERFIL
+            document.getElementById(
+                'nombreUsuario'
+            ).innerText =
+                data.nombre_completo;
+
+            document.getElementById(
+                'rolUsuario'
+            ).innerText =
+                data.rol;
+
+            // TABLA
+            document.getElementById(
+                'datoNombre'
+            ).innerText =
+                data.nombre_completo;
+
+            document.getElementById(
+                'datoEmail'
+            ).innerText =
+                data.email;
+
+            document.getElementById(
+                'datoTelefono'
+            ).innerText =
+                data.telefono;
+
+        })
+
+        .catch(error => {
+
+            console.log(
+                'Error:',
+                error
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

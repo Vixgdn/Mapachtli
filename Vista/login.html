@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Login Biblioteca
+    </title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto+Slab:ital,wght@1,400&display=swap"
+          rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="../Assets/css/login.css">
+
+</head>
+
+<body>
+
+    <!-- CARD -->
+    <div class="login-card p-8 rounded-2xl max-w-sm w-full">
+
+        <!-- HEADER -->
+        <div class="flex flex-col items-center mb-6">
+
+            <img src="../Assets/img/logo.jpeg"
+                 alt="Logo"
+                 class="w-24 h-24 rounded-full shadow-md mb-4">
+
+            <h1 class="text-2xl font-bold tracking-wider text-pink-200">
+
+                Login Biblioteca
+
+            </h1>
+
+        </div>
+
+        <!-- MENSAJE ERROR -->
+        <div id="errorMessage"
+             class="hidden bg-red-100 text-red-800 text-sm px-4 py-2 rounded mb-4 text-center">
+
+        </div>
+
+        <!-- FORM -->
+        <form method="POST"
+              action="../Controlador/LoginController.php"
+              id="formLogin"
+              class="space-y-4">
+
+            <!-- USUARIO -->
+            <input type="text"
+                   name="usuario"
+                   placeholder="Usuario"
+                   required
+                   class="login-input w-full px-4 py-2 rounded-lg">
+
+            <!-- PASSWORD -->
+            <input type="password"
+                   name="password"
+                   placeholder="Contraseña"
+                   required
+                   class="login-input w-full px-4 py-2 rounded-lg">
+
+            <!-- BOTON -->
+            <button type="submit"
+                    name="login"
+                    class="login-btn w-full py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white font-bold tracking-wide">
+
+                Iniciar Sesión
+
+            </button>
+
+        </form>
+
+
+    </div>
+
+    <!-- JS -->
+    <script src="../Assets/js/login.js"></script>
+
+</body>
+
+</html>

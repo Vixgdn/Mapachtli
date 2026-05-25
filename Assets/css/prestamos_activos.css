@@ -1,0 +1,119 @@
+body {
+
+    font-family:
+        'Montserrat',
+        sans-serif;
+
+    background-color:
+        #f8fafc;
+
+    color:
+        #1e293b;
+
+    min-height:
+        100vh;
+}
+
+/* Navbar */
+.glass-nav {
+
+    background:
+        rgba(255, 255, 255, 0.85);
+
+    backdrop-filter:
+        blur(12px);
+
+    border-bottom:
+        1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Panel */
+.glass-panel {
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid #e2e8f0;
+
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.05),
+
+        0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Tabla */
+.table-loans tbody tr {
+
+    transition:
+        all 0.2s ease;
+}
+
+.table-loans tbody tr:hover {
+
+    background:
+        #eff6ff;
+}
+
+/* Estados */
+.status-active {
+
+    background:
+        #dcfce7;
+
+    color:
+        #166534;
+
+    border:
+        1px solid #bbf7d0;
+}
+
+.status-warning {
+
+    background:
+        #fef3c7;
+
+    color:
+        #92400e;
+
+    border:
+        1px solid #fde68a;
+}
+
+.status-danger {
+
+    background:
+        #fee2e2;
+
+    color:
+        #991b1b;
+
+    border:
+        1px solid #fecaca;
+}
+
+/* Alert */
+.alert-danger {
+
+    background:
+        #fef2f2;
+
+    border:
+        1px solid #fecaca;
+
+    color:
+        #991b1b;
+}
+
+/* Botones */
+.btn-hover {
+
+    transition:
+        all 0.3s ease;
+}
+
+.btn-hover:hover {
+
+    transform:
+        translateY(-2px);
+}
